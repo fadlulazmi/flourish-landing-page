@@ -221,7 +221,7 @@ export default function Home() {
           <Button variant="outline" color="dark" radius="md" className="px-8 py-2 text-[#7b4a36] font-light tracking-widest">SHOP ALL</Button>
         </div>
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 px-4">
-          {fallFavorites.map((prod, idx) => (
+          {fallFavorites.map((prod) => (
             <div key={prod.name} className="bg-white rounded-lg shadow hover:shadow-lg transition flex flex-col">
               <div className="relative">
                 <img src={prod.image} alt={prod.name} className="w-full h-56 object-cover rounded-t-lg" />
