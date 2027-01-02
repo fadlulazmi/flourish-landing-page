@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://flourishbynad.tertanda.date"),
   title: "Flourish by Nad — Scented Candle & Parcel Lebaran Matchya × Flourish",
   description:
-    "Scented candle soy wax hand-poured oleh @flourish.bynad & katalog resmi Parcel Lebaran kolaborasi Matchya (@matchyataste) × Flourish — siap kirim instan maupun ekspedisi nasional.",
+    "Scented candle soy wax hand-poured oleh @flourish.bynad & katalog Parcel Lebaran Matchya (@matchyataste) — Kopi Susu, Matcha & Milktea (Instan/Same-Day) serta paket khusus lilin siap ekspedisi.",
   openGraph: {
     title: "Flourish by Nad × Matchya — Parcel Lebaran & Scented Candle",
     description:
-      "Pilihan hampers Lebaran Kopi Susu + Scented Candle, paket khusus lilin 100% anti-basi, Edisi Tas Rotan, dan Custom Parcel.",
+      "Hampers Lebaran minuman segar (Kopi Susu, Matcha, Milktea) + Scented Candle, paket khusus lilin anti-basi, dan Custom Parcel.",
     images: ["/parcel/varian-3-raya-signature-250k.jpg"],
     type: "website",
   },

@@ -7,31 +7,34 @@ import {
   IconMinus,
   IconCopy,
   IconBrandInstagram,
-  IconGift,
   IconSnowflake,
   IconRefresh,
+  IconBolt,
+  IconTruck,
 } from "@tabler/icons-react";
 import {
   SINGLE_PRODUCTS,
   CUSTOM_PACKAGING_OPTIONS,
+  DRINK_FLAVORS,
+  DrinkFlavor,
   INSTAGRAM,
   formatIDR,
 } from "@/data/catalog";
 
 export default function CustomParcelBuilder() {
   const [quantities, setQuantities] = useState<Record<string, number>>({
-    "kopi-500ml": 1,
+    "drink-500ml": 1,
     "amber-jar": 1,
   });
+  const [drinkFlavor, setDrinkFlavor] = useState<DrinkFlavor>("Kopi Susu");
   const [packagingId, setPackagingId] = useState<string>("box-small");
   const [addThermalPouch, setAddThermalPouch] = useState<boolean>(false);
-  const [shippingMode, setShippingMode] = useState<"instan" | "ekspedisi">("instan");
 
   const updateQty = (id: string, delta: number) => {
-    setQuantities((prev) => {
-      const next = Math.max(0, Math.min(10, (prev[id] || 0) + delta));
-      return { ...prev, [id]: next };
-    });
+    setQuantities((prev) => ({
+      ...prev,
+      [id]: Math.max(0, Math.min(10, (prev[id] || 0) + delta)),
+    }));
   };
 
   const resetBuilder = () => {
@@ -43,7 +46,7 @@ export default function CustomParcelBuilder() {
   const selectedItems = SINGLE_PRODUCTS.filter((p) => (quantities[p.id] || 0) > 0);
   const totalCount = selectedItems.reduce((sum, p) => sum + (quantities[p.id] || 0), 0);
   const hasDrink = selectedItems.some((p) => p.category === "drink");
-  const has1L = (quantities["kopi-1l"] || 0) > 0;
+  const has1L = (quantities["drink-1l"] || 0) > 0;
 
   const productSubtotal = selectedItems.reduce(
     (sum, p) => sum + p.price * (quantities[p.id] || 0),
@@ -59,35 +62,28 @@ export default function CustomParcelBuilder() {
   const buildCustomSummary = () => {
     if (totalCount === 0) return "";
     const lines = [
-      "Halo Flourish by Nad × Matchya! Saya ingin pesan CUSTOM PARCEL LEBARAN:",
-      ...selectedItems.map(
-        (p) =>
-          `• ${quantities[p.id]}× ${p.name} (${formatIDR(p.price * quantities[p.id])})`
-      ),
+      "Halo Flourish by Nad × Matchya, saya mau pesan CUSTOM PARCEL:",
+      ...selectedItems.map((p) => {
+        const label =
+          p.category === "drink"
+            ? p.name.replace("Minuman Matchya", `${drinkFlavor} Matchya`)
+            : p.name;
+        return `• ${quantities[p.id]}× ${label} (${formatIDR(p.price * quantities[p.id])})`;
+      }),
       `• Kemasan: ${selectedPkg.name} (${formatIDR(selectedPkg.price)})`,
+      ...(thermalFee > 0 ? [`• Pouch Termal Kanvas + Ice Gel (${formatIDR(thermalFee)})`] : []),
+      `• Pengiriman: ${hasDrink ? "Instan / Same-Day" : "Ekspedisi / Instan"}`,
+      `• Total: ${formatIDR(grandTotal)}`,
+      "• Nama & Alamat: ",
     ];
-    if (thermalFee > 0) {
-      lines.push(`• Tambahan: Pouch Termal Kanvas + Ice Gel (${formatIDR(thermalFee)})`);
-    }
-    if (hasDrink) {
-      lines.push(
-        `• Format Minuman: ${
-          shippingMode === "instan"
-            ? "Instan/Sameday (Kopi Susu Siap Minum)"
-            : "Ekspedisi Reguler (DIY Kopi Susu Kit + UHT Ber-Sleeve)"
-        }`
-      );
-    }
-    lines.push(`• Total Estimasi: ${formatIDR(grandTotal)}`);
-    lines.push("• Nama / Kota Tujuan: ");
     return lines.join("\n");
   };
 
   const handleCopy = async () => {
     if (totalCount === 0) {
       notifications.show({
-        title: "Belum ada produk dipilih",
-        message: "Pilih minimal 1 produk satuan terlebih dahulu.",
+        title: "Belum ada produk",
+        message: "Pilih minimal 1 produk terlebih dahulu.",
         color: "orange",
       });
       return;
@@ -95,43 +91,42 @@ export default function CustomParcelBuilder() {
     try {
       await navigator.clipboard.writeText(buildCustomSummary());
       notifications.show({
-        title: "Ringkasan Custom Parcel disalin!",
-        message: "Silakan kirim ke DM @flourish.bynad atau @matchyataste.",
+        title: "Ringkasan disalin",
+        message: "Kirim ke DM @flourish.bynad atau @matchyataste.",
         color: "teal",
       });
     } catch {
       notifications.show({
-        title: "Gagal menyalin otomatis",
-        message: "Silakan salin manual daftar pesanan Anda.",
+        title: "Gagal menyalin",
+        message: "Silakan hubungi kami via DM Instagram.",
         color: "yellow",
       });
     }
   };
 
   return (
-    <section id="custom-parcel" className="py-20 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
+    <section id="custom-parcel" className="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FDF3E7] text-[#8E5611] text-xs font-semibold tracking-widest uppercase mb-3">
-            <IconGift size={14} /> Build Your Own Hamper
-          </span>
-          <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#3A2A20] mb-3">
-            Racik Custom Parcel &amp; Beli Satuan
+        <div className="text-center max-w-xl mx-auto mb-10">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#8E5611] mb-2">
+            Build Your Own Hamper
+          </p>
+          <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#3A2A20] mb-2">
+            Racik Custom Parcel
           </h2>
-          <p className="text-sm sm:text-base text-[#5E564E]">
-            Ingin kombinasi isi sendiri di luar paket preset? Pilih produk satuan yang Anda mau,
-            tentukan model box atau <strong>Tas Rotan Berornamen</strong>, lalu hitung totalnya secara langsung.
+          <p className="text-sm text-[#5E564E]">
+            Pilih produk satuan, rasa minuman, dan kemasan sesuai kebutuhan.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Product Picker + Packaging Picker */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Products */}
+          {/* Left: Picker */}
+          <div className="lg:col-span-7 space-y-7">
+            {/* Step 1 */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-editorial text-2xl font-semibold text-[#38523E]">
-                  1. Pilih Produk Satuan
+                <h3 className="font-editorial text-xl font-semibold text-[#38523E]">
+                  1. Pilih Produk
                 </h3>
                 <button
                   onClick={resetBuilder}
@@ -140,7 +135,7 @@ export default function CustomParcelBuilder() {
                   <IconRefresh size={13} /> Reset
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SINGLE_PRODUCTS.map((prod) => {
                   const qty = quantities[prod.id] || 0;
                   return (
@@ -153,30 +148,21 @@ export default function CustomParcelBuilder() {
                       }`}
                     >
                       <div className="min-w-0">
-                        <span
-                          className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1 ${
-                            prod.brand === "Matchya"
-                              ? "bg-[#E6EDE4] text-[#38523E]"
-                              : "bg-[#FDF3E7] text-[#8E5611]"
-                          }`}
-                        >
-                          {prod.brand}
-                        </span>
                         <div className="font-semibold text-sm text-[#3A2A20] leading-snug">
                           {prod.name}
                         </div>
                         <div className="text-[11px] text-[#6B645C]">{prod.size}</div>
-                        <div className="text-sm font-bold text-[#38523E] mt-1">
+                        <div className="text-sm font-bold text-[#38523E] mt-0.5">
                           {formatIDR(prod.price)}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           aria-label={`Kurangi ${prod.name}`}
                           onClick={() => updateQty(prod.id, -1)}
-                          className="w-8 h-8 rounded-lg border border-[#D4CBB9] bg-white hover:bg-[#EFEAE0] flex items-center justify-center text-[#3A2A20] cursor-pointer"
+                          className="w-7 h-7 rounded-lg border border-[#D4CBB9] bg-white hover:bg-[#EFEAE0] flex items-center justify-center text-[#3A2A20] cursor-pointer"
                         >
-                          <IconMinus size={14} />
+                          <IconMinus size={13} />
                         </button>
                         <span className="w-5 text-center text-sm font-bold text-[#3A2A20]">
                           {qty}
@@ -184,23 +170,56 @@ export default function CustomParcelBuilder() {
                         <button
                           aria-label={`Tambah ${prod.name}`}
                           onClick={() => updateQty(prod.id, 1)}
-                          className="w-8 h-8 rounded-lg bg-[#38523E] hover:bg-[#2C4231] flex items-center justify-center text-white cursor-pointer"
+                          className="w-7 h-7 rounded-lg bg-[#38523E] hover:bg-[#2C4231] flex items-center justify-center text-white cursor-pointer"
                         >
-                          <IconPlus size={14} />
+                          <IconPlus size={13} />
                         </button>
                       </div>
                     </div>
                   );
                 })}
               </div>
+
+              {/* Drink flavor & thermal option when drink selected */}
+              {hasDrink && (
+                <div className="mt-3 p-3.5 rounded-xl bg-[#F8F5EF] border border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[#5E564E] mr-1">Rasa:</span>
+                    {DRINK_FLAVORS.map((flavor) => (
+                      <button
+                        key={flavor}
+                        onClick={() => setDrinkFlavor(flavor)}
+                        className={`px-3 py-1 rounded-full text-xs font-medium border cursor-pointer transition ${
+                          drinkFlavor === flavor
+                            ? "bg-[#38523E] text-white border-[#38523E]"
+                            : "bg-white text-[#3A2A20] border-[#DFD7C8]"
+                        }`}
+                      >
+                        {flavor}
+                      </button>
+                    ))}
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-[#3A2A20]">
+                    <input
+                      type="checkbox"
+                      checked={addThermalPouch}
+                      onChange={(e) => setAddThermalPouch(e.target.checked)}
+                      className="accent-[#38523E]"
+                    />
+                    <span className="inline-flex items-center gap-1 font-medium">
+                      <IconSnowflake size={13} className="text-[#38523E]" /> Pouch Termal (+Rp 35rb)
+                    </span>
+                  </label>
+                </div>
+              )}
             </div>
 
             {/* Step 2: Packaging */}
             <div>
-              <h3 className="font-editorial text-2xl font-semibold text-[#38523E] mb-3">
-                2. Pilih Kemasan Parcel (Add-on)
+              <h3 className="font-editorial text-xl font-semibold text-[#38523E] mb-3">
+                2. Pilih Kemasan
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {CUSTOM_PACKAGING_OPTIONS.map((pkg) => {
                   const active = packagingId === pkg.id;
                   const warn1L = has1L && pkg.id === "box-small";
@@ -208,141 +227,84 @@ export default function CustomParcelBuilder() {
                     <button
                       key={pkg.id}
                       onClick={() => setPackagingId(pkg.id)}
-                      className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                      className={`text-left p-3 rounded-xl border transition cursor-pointer ${
                         active
-                          ? "bg-[#E6EDE4] border-[#38523E] shadow-sm"
+                          ? "bg-[#E6EDE4] border-[#38523E]"
                           : "bg-[#FAF8F4] border-[#E5DEC9] hover:border-[#38523E]/40"
                       }`}
                     >
-                      <div className="flex justify-between items-start gap-2">
-                        <span className="font-bold text-sm text-[#3A2A20]">{pkg.name}</span>
-                        <span className="text-sm font-bold text-[#38523E] shrink-0">
-                          +{formatIDR(pkg.price)}
-                        </span>
+                      <div className="font-semibold text-sm text-[#3A2A20]">{pkg.name}</div>
+                      <div className="text-xs font-bold text-[#38523E] mt-0.5">
+                        +{formatIDR(pkg.price)}
                       </div>
-                      <div className="text-[11px] font-medium text-[#6E8A6E] mt-0.5">
+                      <div className="text-[11px] text-[#6B645C] mt-1 leading-snug">
                         {pkg.capacity}
                       </div>
-                      <p className="text-[11px] text-[#5E564E] mt-1 leading-relaxed">
-                        {pkg.desc}
-                      </p>
                       {warn1L && (
-                        <div className="text-[11px] font-semibold text-[#9A5B13] mt-1">
-                          *Botol 1 Liter disarankan memakai Box Large atau Tas Rotan.
+                        <div className="text-[10px] font-semibold text-[#9A5B13] mt-1">
+                          Botol 1L → Box Large / Rotan
                         </div>
                       )}
                     </button>
                   );
                 })}
               </div>
-
-              {/* Optional Thermal Pouch + Shipping mode */}
-              {hasDrink && (
-                <div className="mt-4 p-4 rounded-xl bg-[#F8F5EF] border border-[#E5DEC9] space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => setShippingMode("instan")}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
-                        shippingMode === "instan"
-                          ? "bg-[#38523E] text-white border-[#38523E]"
-                          : "bg-white text-[#3A2A20] border-[#DFD7C8]"
-                      }`}
-                    >
-                      Instan / Sameday (Kopi Siap Minum)
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShippingMode("ekspedisi");
-                        setAddThermalPouch(false);
-                      }}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
-                        shippingMode === "ekspedisi"
-                          ? "bg-[#38523E] text-white border-[#38523E]"
-                          : "bg-white text-[#3A2A20] border-[#DFD7C8]"
-                      }`}
-                    >
-                      Ekspedisi Reguler (DIY Kopi Susu Kit — Anti Basi)
-                    </button>
-                  </div>
-
-                  {shippingMode === "instan" && (
-                    <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#3A2A20]">
-                      <input
-                        type="checkbox"
-                        checked={addThermalPouch}
-                        onChange={(e) => setAddThermalPouch(e.target.checked)}
-                        className="mt-0.5 accent-[#38523E]"
-                      />
-                      <span>
-                        <strong className="inline-flex items-center gap-1 text-[#38523E]">
-                          <IconSnowflake size={13} /> Tambah Pouch Termal Kanvas + Ice Gel (+Rp 35.000)
-                        </strong>{" "}
-                        — pouch kanvas reusable berlogo Matchya dengan insulasi foil di dalam.
-                      </span>
-                    </label>
-                  )}
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Right: Live Summary Card */}
+          {/* Right: Crisp Sticky Summary */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="bg-[#F8F5EF] rounded-2xl border border-[#DFD7C8] p-6 shadow-sm">
-              <div className="flex items-center justify-between border-b border-[#DFD7C8] pb-3 mb-4">
+            <div className="bg-[#F8F5EF] rounded-2xl border border-[#DFD7C8] p-5">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#DFD7C8]">
                 <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20]">
-                  Ringkasan Custom Parcel
+                  Ringkasan
                 </h3>
-                <span className="text-xs font-bold bg-[#E6EDE4] text-[#38523E] px-2.5 py-1 rounded-full">
-                  {totalCount} item
+                <span
+                  className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+                    hasDrink
+                      ? "bg-[#FDF3E7] text-[#8E5611]"
+                      : "bg-[#E6F2EA] text-[#225735]"
+                  }`}
+                >
+                  {hasDrink ? <IconBolt size={12} /> : <IconTruck size={12} />}
+                  {hasDrink ? "Instan & Same-Day" : "Bisa Ekspedisi"}
                 </span>
               </div>
 
               {totalCount === 0 ? (
-                <p className="text-sm text-[#6B645C] py-8 text-center">
-                  Pilih produk di sebelah kiri untuk melihat estimasi harga custom parcel Anda.
+                <p className="text-sm text-[#6B645C] py-6 text-center">
+                  Pilih produk untuk menghitung total.
                 </p>
               ) : (
-                <div className="space-y-3 text-sm">
-                  <ul className="space-y-2 border-b border-[#E5DEC9] pb-3">
-                    {selectedItems.map((p) => (
-                      <li key={p.id} className="flex justify-between gap-2 text-xs">
-                        <span className="text-[#3A2A20]">
-                          <strong>{quantities[p.id]}×</strong> {p.name}
-                        </span>
-                        <span className="font-semibold text-[#38523E] shrink-0">
-                          {formatIDR(p.price * quantities[p.id])}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex justify-between text-xs text-[#5E564E]">
-                    <span>{selectedPkg.name}</span>
-                    <span className="font-semibold text-[#3A2A20]">
-                      +{formatIDR(selectedPkg.price)}
-                    </span>
-                  </div>
-
-                  {thermalFee > 0 && (
-                    <div className="flex justify-between text-xs text-[#5E564E]">
-                      <span>Pouch Termal Kanvas + Ice Gel</span>
-                      <span className="font-semibold text-[#3A2A20]">
-                        +{formatIDR(thermalFee)}
+                <div className="space-y-2.5 text-xs">
+                  {selectedItems.map((p) => (
+                    <div key={p.id} className="flex justify-between gap-2">
+                      <span className="text-[#3A2A20]">
+                        {quantities[p.id]}×{" "}
+                        {p.category === "drink"
+                          ? p.name.replace("Minuman Matchya", `${drinkFlavor} Matchya`)
+                          : p.name}
+                      </span>
+                      <span className="font-semibold text-[#38523E] shrink-0">
+                        {formatIDR(p.price * quantities[p.id])}
                       </span>
                     </div>
+                  ))}
+                  <div className="flex justify-between text-[#5E564E] pt-2 border-t border-[#E5DEC9]">
+                    <span>Kemasan {selectedPkg.name}</span>
+                    <span>+{formatIDR(selectedPkg.price)}</span>
+                  </div>
+                  {thermalFee > 0 && (
+                    <div className="flex justify-between text-[#5E564E]">
+                      <span>Pouch Termal + Ice Gel</span>
+                      <span>+{formatIDR(thermalFee)}</span>
+                    </div>
                   )}
-
                   <div className="flex justify-between items-baseline pt-3 border-t border-[#DFD7C8]">
-                    <span className="font-semibold text-[#3A2A20]">Total Estimasi</span>
+                    <span className="text-sm font-semibold text-[#3A2A20]">Total</span>
                     <span className="font-editorial text-3xl font-bold text-[#38523E]">
                       {formatIDR(grandTotal)}
                     </span>
-                  </div>
-
-                  <div className="text-[11px] text-[#7D480A] bg-[#FDF3E7] border border-[#E5C690] rounded-lg p-2.5">
-                    <strong>Tips Hemat:</strong> Paket preset di katalog atas lebih hemat{" "}
-                    <strong>Rp 5.000 – Rp 52.000</strong> dibanding meracik isi yang sama secara satuan.
                   </div>
                 </div>
               )}
@@ -350,26 +312,27 @@ export default function CustomParcelBuilder() {
               <div className="mt-5 space-y-2.5">
                 <button
                   onClick={handleCopy}
-                  className="w-full py-3 px-4 rounded-xl bg-[#38523E] hover:bg-[#2C4231] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#38523E] hover:bg-[#2C4231] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
-                  <IconCopy size={16} /> Salin Ringkasan &amp; Pesan
+                  <IconCopy size={16} /> Salin Ringkasan
                 </button>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="flex items-center justify-center gap-4 text-xs text-[#6B645C]">
+                  <span>DM:</span>
                   <a
                     href={INSTAGRAM.flourish.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-3 rounded-xl border border-[#38523E] text-[#38523E] hover:bg-[#E6EDE4] text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                    className="inline-flex items-center gap-1 font-semibold text-[#38523E] hover:underline"
                   >
-                    <IconBrandInstagram size={15} /> {INSTAGRAM.flourish.handle}
+                    <IconBrandInstagram size={14} /> {INSTAGRAM.flourish.handle}
                   </a>
                   <a
                     href={INSTAGRAM.matchya.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-3 rounded-xl border border-[#B99246] text-[#7B4A36] hover:bg-[#FDF3E7] text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                    className="inline-flex items-center gap-1 font-semibold text-[#7B4A36] hover:underline"
                   >
-                    <IconBrandInstagram size={15} /> {INSTAGRAM.matchya.handle}
+                    <IconBrandInstagram size={14} /> {INSTAGRAM.matchya.handle}
                   </a>
                 </div>
               </div>

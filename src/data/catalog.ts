@@ -1,9 +1,13 @@
 export type ParcelCategory = "mix" | "candle";
 
+export type DrinkFlavor = "Kopi Susu" | "Matcha" | "Milktea";
+
+export const DRINK_FLAVORS: DrinkFlavor[] = ["Kopi Susu", "Matcha", "Milktea"];
+
 export interface ParcelSubOption {
   label: string;
   price: number;
-  contents: string;
+  items: string[];
   boxSpec: string;
   savings?: string;
 }
@@ -11,19 +15,15 @@ export interface ParcelSubOption {
 export interface ParcelVariant {
   id: string;
   name: string;
-  subtitle: string;
+  shortDesc: string;
   category: ParcelCategory;
-  badge: string;
-  badgeTone: "sage" | "gold" | "emerald";
+  tag?: string;
   price: number;
   priceLabel?: string;
   image: string;
-  boxModel: string;
-  dimensions: string;
-  courierLabel: string;
-  courierSafeRegular: boolean;
+  boxSpec: string;
+  delivery: string;
   items: string[];
-  highlight: string;
   savingsNote?: string;
   subOptions?: ParcelSubOption[];
 }
@@ -35,8 +35,6 @@ export interface SingleProduct {
   category: "drink" | "candle";
   size: string;
   price: number;
-  image: string;
-  note: string;
 }
 
 export interface CustomPackagingOption {
@@ -44,7 +42,6 @@ export interface CustomPackagingOption {
   name: string;
   capacity: string;
   price: number;
-  desc: string;
 }
 
 export const INSTAGRAM = {
@@ -69,262 +66,259 @@ export function formatIDR(amount: number): string {
 export const PARCEL_VARIANTS: ParcelVariant[] = [
   {
     id: "teduh-duo",
-    name: "Paket Teduh Duo (1+1)",
-    subtitle: "1 Minuman + 1 Scented Candle",
+    name: "Teduh Duo (1+1)",
+    shortDesc: "1 Minuman 500 ml / 1 L + 1 Scented Candle",
     category: "mix",
-    badge: "Baru • Mulai Rp 85rb",
-    badgeTone: "gold",
+    tag: "Baru",
     price: 85000,
-    priceLabel: "Rp 85.000 – Rp 145.000",
+    priceLabel: "Mulai Rp 85.000",
     image: "/parcel/varian-0-teduh-1minuman-1lilin.jpg",
-    boxModel: "Compact Gable Window Box",
-    dimensions: "17 × 9,5 × 15 cm",
-    courierLabel: "Instan / DIY Ekspedisi",
-    courierSafeRegular: true,
+    boxSpec: "Gable Window 17×9,5×15 cm",
+    delivery: "Instan & Same-Day",
     items: [
-      "1× Kopi Susu Matchya 500 ml (RTD atau DIY Kit ekspedisi)",
-      "1× Scented Candle pilihan (Pintu Masjid / Bulan Sabit / Tabung / Amber Jar)",
-      "Box Gable Window krem-sage, sekat tengah, pita satin & hangtag",
+      "1× Minuman Matchya 500 ml",
+      "1× Candle Pintu / Bulan Sabit",
+      "Box Gable, pita & kartu ucapan",
     ],
-    highlight:
-      "Paket kolaborasi paling ringkas dan ramah kantong dengan 3 pilihan lilin dalam 1 siluet box kompak.",
-    savingsNote: "Hemat Rp 18.000 – Rp 23.000 vs beli satuan",
+    savingsNote: "Hemat hingga Rp 23rb",
     subOptions: [
       {
-        label: "Teduh Mini (Pintu / Bulan Sabit)",
+        label: "Mini",
         price: 85000,
-        contents: "Kopi Susu 500 ml + 1× Candle Pintu Masjid atau Bulan Sabit",
-        boxSpec: "Gable Window 17 × 9,5 × 15 cm",
-        savings: "Hemat Rp 18.000",
+        items: [
+          "1× Minuman Matchya 500 ml",
+          "1× Candle Pintu Masjid / Bulan Sabit",
+          "Box Gable, pita & kartu ucapan",
+        ],
+        boxSpec: "Gable Window 17×9,5×15 cm",
+        savings: "Hemat Rp 18rb",
       },
       {
-        label: "Teduh Tabung",
+        label: "Tabung",
         price: 99000,
-        contents: "Kopi Susu 500 ml + 1× Candle Tabung (Ø8 × 7,5 cm)",
-        boxSpec: "Gable Window 17 × 9,5 × 15 cm",
-        savings: "Hemat Rp 19.000",
+        items: [
+          "1× Minuman Matchya 500 ml",
+          "1× Candle Tabung (Ø8×7,5 cm)",
+          "Box Gable, pita & kartu ucapan",
+        ],
+        boxSpec: "Gable Window 17×9,5×15 cm",
+        savings: "Hemat Rp 19rb",
       },
       {
-        label: "Teduh Classic (Amber Jar 250 ml)",
+        label: "Amber Jar",
         price: 145000,
-        contents: "Kopi Susu 500 ml + 1× Amber Jar 250 ml (kaca)",
-        boxSpec: "Gable Window 17 × 9,5 × 15 cm + honeycomb wrap",
-        savings: "Hemat Rp 23.000",
+        items: [
+          "1× Minuman Matchya 500 ml",
+          "1× Amber Jar Kaca 250 ml",
+          "Box Gable, honeycomb & kartu ucapan",
+        ],
+        boxSpec: "Gable Window 17×9,5×15 cm",
+        savings: "Hemat Rp 23rb",
       },
       {
-        label: "Teduh 1L Tall (Botol 1 Liter + Amber Jar)",
+        label: "1L Tall",
         price: 175000,
-        contents: "Kopi Susu 1 Liter + 1× Amber Jar 250 ml (kaca)",
-        boxSpec: "Tall Gable Window 18,5 × 10 × 27 cm",
-        savings: "Hemat Rp 23.000",
+        items: [
+          "1× Minuman Matchya 1 Liter",
+          "1× Amber Jar Kaca 250 ml",
+          "Tall Gable Box, pita & kartu ucapan",
+        ],
+        boxSpec: "Tall Gable 18,5×10×27 cm",
+        savings: "Hemat Rp 23rb",
       },
     ],
   },
   {
     id: "paket-sinar",
     name: "Paket Sinar",
-    subtitle: "Kopi Susu 500 ml + 2 Lilin Ikonik Lebaran",
+    shortDesc: "1 Minuman 500 ml + 2 Lilin Lebaran",
     category: "mix",
-    badge: "Favorit Kantor",
-    badgeTone: "sage",
+    tag: "Favorit Kantor",
     price: 120000,
     image: "/parcel/varian-1-sinar-120k.jpg",
-    boxModel: "Gable Handle Window Box",
-    dimensions: "21 × 10 × 16 cm",
-    courierLabel: "Instan / DIY Ekspedisi",
-    courierSafeRegular: true,
+    boxSpec: "Gable Window 21×10×16 cm",
+    delivery: "Instan & Same-Day",
     items: [
-      "1× Kopi Susu Matchya 500 ml (RTD dingin atau DIY Kit)",
-      "1× Scented Candle Bulan Sabit Masjid (Ø9 × 3 cm)",
-      "1× Scented Candle Pintu Masjid (10 × 7 × 2,5 cm)",
-      "2× Inner box satuan mika + shredded paper + pita sage + kartu ucapan",
+      "1× Minuman Matchya 500 ml",
+      "1× Candle Bulan Sabit Masjid",
+      "1× Candle Pintu Masjid",
+      "Box Gable, inner mika, pita & kartu",
     ],
-    highlight:
-      "Tampak meriah di harga terjangkau karena langsung memadukan 1 minuman dan 2 siluet lilin khas Idul Fitri.",
-    savingsNote: "Hemat Rp 5.000 vs beli satuan + box",
+    savingsNote: "Hemat Rp 5rb",
   },
   {
     id: "paket-harmoni",
     name: "Paket Harmoni",
-    subtitle: "Kopi Susu 500 ml + Amber Jar + Pintu Masjid",
+    shortDesc: "1 Minuman 500 ml + Amber Jar + Pintu Masjid",
     category: "mix",
-    badge: "Best Seller",
-    badgeTone: "gold",
+    tag: "Best Seller",
     price: 175000,
     image: "/parcel/varian-2-harmoni-175k.jpg",
-    boxModel: "Sage-Kraft Mailer Gift Box",
-    dimensions: "24 × 20 × 11 cm",
-    courierLabel: "Instan / DIY Ekspedisi",
-    courierSafeRegular: true,
+    boxSpec: "Mailer Box 24×20×11 cm",
+    delivery: "Instan & Same-Day",
     items: [
-      "1× Kopi Susu Matchya 500 ml (RTD dingin atau DIY Kit)",
-      "1× Scented Candle Amber Jar Kaca 250 ml (balut honeycomb)",
-      "1× Scented Candle Pintu Masjid dalam inner display box",
-      "Box buka-atas cetak motif Lebaran di tutup dalam, 3 sekat presisi & kartu ucapan",
+      "1× Minuman Matchya 500 ml",
+      "1× Amber Jar Kaca 250 ml",
+      "1× Candle Pintu Masjid",
+      "Mailer Box 3 sekat, pita & kartu",
     ],
-    highlight:
-      "Pilihan paling seimbang — sudah termasuk Amber Jar kaca premium dengan momen unboxing elegan dan kokoh untuk ekspedisi.",
-    savingsNote: "Hemat Rp 25.000 vs beli satuan + box",
+    savingsNote: "Hemat Rp 25rb",
   },
   {
     id: "raya-signature-box",
     name: "Raya Signature Box",
-    subtitle: "Koleksi Lengkap 5 Produk dalam Box 2 Tingkat",
+    shortDesc: "Minuman 1 Liter + 4 Lilin Lengkap",
     category: "mix",
-    badge: "Lengkap 5 Item",
-    badgeTone: "sage",
+    tag: "Lengkap 5 Item",
     price: 250000,
     image: "/parcel/varian-3-raya-signature-250k.jpg",
-    boxModel: "Window Handle Box 2-Tier",
-    dimensions: "31 × 15 × 31 cm",
-    courierLabel: "Instan / DIY Ekspedisi",
-    courierSafeRegular: true,
+    boxSpec: "Window Box 2-Tier 31×15×31 cm",
+    delivery: "Instan & Same-Day",
     items: [
-      "1× Kopi Susu Matchya 1 Liter (slot vertikal kiri)",
-      "1× Scented Candle Amber Jar Kaca 250 ml",
-      "1× Scented Candle Tabung (Ø8 × 7,5 cm)",
-      "1× Candle Pintu Masjid + 1× Candle Bulan Sabit Masjid",
-      "Box jendela kubah masjid + sekat 2 tingkat + pita sage & kartu Eid Mubarak",
+      "1× Minuman Matchya 1 Liter",
+      "1× Amber Jar 250 ml + 1× Candle Tabung",
+      "1× Pintu Masjid + 1× Bulan Sabit",
+      "Box jendela 2 tingkat, pita & kartu",
     ],
-    highlight:
-      "Menampilkan seluruh 5 koleksi terbaik Matchya × Flourish dalam 1 bingkisan keluarga & VIP yang tertata rapi.",
-    savingsNote: "Hemat Rp 52.000 vs beli satuan + box",
+    savingsNote: "Hemat Rp 52rb",
   },
   {
     id: "raya-signature-rotan",
-    name: "Raya Signature — Tas Rotan",
-    subtitle: "Edisi Prestige Reusable + Ornamen Bunga Kering",
+    name: "Raya Signature Rotan",
+    shortDesc: "5 Item Lengkap dalam Tas Rotan Reusable",
     category: "mix",
-    badge: "Prestige • Reusable",
-    badgeTone: "gold",
+    tag: "Prestige",
     price: 275000,
     image: "/parcel/varian-tas-rotan-signature.jpg",
-    boxModel: "Tas Rotan Kotak Tangkai Lipat",
-    dimensions: "28 × 16 × 22 cm",
-    courierLabel: "Instan / DIY Ekspedisi",
-    courierSafeRegular: true,
+    boxSpec: "Tas Rotan 28×16×22 cm",
+    delivery: "Instan & Same-Day",
     items: [
-      "Lengkap 5 produk: Kopi Susu 1 L + Amber Jar + Tabung + Pintu Masjid + Bulan Sabit",
-      "Tas rotan natural bertangkai lipat yang dapat dipakai ulang penerima",
-      "Sabuk kain linen 'Matchya × Flourish', pita sage, bunga kering eucalyptus & bunny tail",
-      "Hangtag kayu ukir laser & charm kayu bulan sabit + outer dus ekspedisi",
+      "1× Minuman Matchya 1 Liter + 4 Lilin Lengkap",
+      "Tas rotan tangkai lipat reusable",
+      "Sabuk linen, bunga kering & hangtag kayu",
     ],
-    highlight:
-      "Bingkisan kelas VIP berkesan hangat dan tahan lama—tas rotan tetap cantik digunakan kembali selepas Lebaran.",
-    savingsNote: "Hemat Rp 54.000 vs satuan + upgrade rotan",
+    savingsNote: "Hemat Rp 54rb",
   },
   {
     id: "cahaya-duo",
-    name: "Cahaya Duo (2 Lilin)",
-    subtitle: "Khusus Lilin • 100% Anti-Basi",
+    name: "Cahaya Duo",
+    shortDesc: "2 Scented Candle • 100% Anti-Basi",
     category: "candle",
-    badge: "100% Anti-Basi",
-    badgeTone: "emerald",
+    tag: "Ekspedisi",
     price: 65000,
-    priceLabel: "Rp 65.000 / Rp 120.000",
+    priceLabel: "Mulai Rp 65.000",
     image: "/parcel/parcel-lilin-2pcs-duo.jpg",
-    boxModel: "Sliding Drawer Twin-Window",
-    dimensions: "19 × 12 × 5 cm",
-    courierLabel: "Semua Ekspedisi Nasional",
-    courierSafeRegular: true,
+    boxSpec: "Drawer Box 19×12×5 cm",
+    delivery: "Ekspedisi Nasional",
     items: [
-      "1× Candle Bulan Sabit Masjid + 1× Candle Pintu Masjid",
-      "Drawer box laci geser dengan 2 jendela mika bening & shredded paper",
-      "Kartu 'Candle Care Tips' + pita satin sage + outer dus kirim",
+      "1× Candle Bulan Sabit Masjid",
+      "1× Candle Pintu Masjid",
+      "Drawer box, kartu Candle Care & outer dus",
     ],
-    highlight:
-      "Ringan, super pipih (1 kg muat 2–3 box!), ideal untuk souvenir kantor, guru, tetangga, dan kiriman luar pulau.",
     subOptions: [
       {
-        label: "Cahaya Duo Mini (2 Lilin Cetakan)",
+        label: "Duo Mini",
         price: 65000,
-        contents: "Bulan Sabit Masjid + Pintu Masjid dalam Drawer Box 19×12×5 cm",
-        boxSpec: "Drawer Box Twin-Window 19 × 12 × 5 cm",
+        items: [
+          "1× Candle Bulan Sabit Masjid",
+          "1× Candle Pintu Masjid",
+          "Drawer box twin-window & outer dus",
+        ],
+        boxSpec: "Drawer Box 19×12×5 cm",
       },
       {
-        label: "Cahaya Classic (Amber Jar + Pintu Masjid)",
+        label: "Duo Classic",
         price: 120000,
-        contents: "Amber Jar Kaca 250 ml + Candle Pintu Masjid",
-        boxSpec: "Compact Mailer Box 20 × 13 × 10 cm",
+        items: [
+          "1× Amber Jar Kaca 250 ml",
+          "1× Candle Pintu Masjid",
+          "Compact Mailer Box & outer dus",
+        ],
+        boxSpec: "Mailer Box 20×13×10 cm",
       },
     ],
   },
   {
     id: "serene-trio",
-    name: "Serene Trio (3 Lilin)",
-    subtitle: "Khusus Lilin • Best Seller Ekspedisi",
+    name: "Serene Trio",
+    shortDesc: "3 Scented Candle • Siap Kirim Luar Kota",
     category: "candle",
-    badge: "Best Seller Lilin",
-    badgeTone: "emerald",
+    tag: "Best Seller",
     price: 135000,
-    priceLabel: "Rp 135.000 (Opsi Tanpa Kaca Rp 95rb)",
+    priceLabel: "Rp 95rb / Rp 135rb",
     image: "/parcel/parcel-lilin-3pcs-trio.jpg",
-    boxModel: "Sage-Kraft Mailer 3 Sekat",
-    dimensions: "24 × 16 × 10 cm",
-    courierLabel: "Semua Ekspedisi Nasional",
-    courierSafeRegular: true,
+    boxSpec: "Mailer Box 24×16×10 cm",
+    delivery: "Ekspedisi Nasional",
     items: [
-      "1× Amber Jar Kaca 250 ml (balut honeycomb kraft)",
-      "1× Bulan Sabit Masjid + 1× Pintu Masjid dalam tray & shredded paper",
-      "Box Mailer sage-kraft 3 sekat + pita satin + kartu Eid Mubarak & Candle Care",
+      "1× Amber Jar Kaca 250 ml",
+      "1× Bulan Sabit + 1× Pintu Masjid",
+      "Mailer 3 sekat, kartu & outer dus",
     ],
-    highlight:
-      "Kombinasi favorit pengiriman jarak jauh—0% risiko basi dengan tampilan mewah langsung saat tutup dibuka.",
-    savingsNote: "Hemat Rp 27.000 vs beli satuan + box",
+    savingsNote: "Hemat Rp 27rb",
     subOptions: [
       {
-        label: "Serene Trio Classic (Dengan Amber Jar)",
+        label: "Classic (Amber Jar)",
         price: 135000,
-        contents: "Amber Jar 250 ml + Bulan Sabit + Pintu Masjid",
-        boxSpec: "Mailer Sage-Kraft 24 × 16 × 10 cm",
-        savings: "Hemat Rp 27.000",
+        items: [
+          "1× Amber Jar Kaca 250 ml",
+          "1× Bulan Sabit + 1× Pintu Masjid",
+          "Mailer 3 sekat, honeycomb & outer dus",
+        ],
+        boxSpec: "Mailer Box 24×16×10 cm",
+        savings: "Hemat Rp 27rb",
       },
       {
-        label: "Serene Trio Anti-Pecah (3 Lilin Cetakan)",
+        label: "Tanpa Kaca",
         price: 95000,
-        contents: "Candle Tabung + Pintu Masjid + Bulan Sabit (tanpa kaca)",
-        boxSpec: "Mailer Sage-Kraft 24 × 15 × 9 cm",
-        savings: "Hemat Rp 15.000",
+        items: [
+          "1× Candle Tabung",
+          "1× Bulan Sabit + 1× Pintu Masjid",
+          "Mailer 3 sekat & outer dus",
+        ],
+        boxSpec: "Mailer Box 24×15×9 cm",
+        savings: "Hemat Rp 15rb",
       },
     ],
   },
   {
     id: "sanctuary-quartet",
-    name: "Raya Sanctuary Quartet (4 Lilin)",
-    subtitle: "Seluruh 4 Koleksi Lilin Flourish Lengkap",
+    name: "Sanctuary Quartet",
+    shortDesc: "4 Koleksi Lilin Flourish Lengkap",
     category: "candle",
-    badge: "Lengkap 4 Lilin",
-    badgeTone: "emerald",
+    tag: "4 Lilin",
     price: 185000,
-    priceLabel: "Box Rp 185.000 / Rotan Rp 215.000",
+    priceLabel: "Rp 185rb / Rp 215rb",
     image: "/parcel/parcel-lilin-4pcs-quartet.jpg",
-    boxModel: "Mailer 4 Sekat / Tas Rotan Mini",
-    dimensions: "25×20×11 cm / Rotan 24×15×15 cm",
-    courierLabel: "Semua Ekspedisi Nasional",
-    courierSafeRegular: true,
+    boxSpec: "Mailer 25×20×11 / Rotan 24×15×15 cm",
+    delivery: "Ekspedisi Nasional",
     items: [
-      "1× Amber Jar 250 ml + 1× Candle Tabung (Ø8 × 7,5 cm)",
-      "1× Candle Pintu Masjid + 1× Candle Bulan Sabit Masjid",
-      "Pilihan kemasan: Box Mailer 4 sekat silang atau Tas Rotan Mini berornamen",
-      "Kartu Eid Mubarak + Kartu Candle Care + outer dus double-wall",
+      "Amber Jar 250 ml + Candle Tabung",
+      "Pintu Masjid + Bulan Sabit",
+      "Kartu Eid, Candle Care & outer dus",
     ],
-    highlight:
-      "Paket kolektor khusus pecinta aromaterapi—aman dikirim ke seluruh Indonesia tanpa kekhawatiran kedaluwarsa.",
-    savingsNote: "Hemat Rp 27.000 vs beli satuan + box",
+    savingsNote: "Hemat hingga Rp 34rb",
     subOptions: [
       {
-        label: "Edisi Box Mailer 4 Sekat",
+        label: "Box Mailer",
         price: 185000,
-        contents: "4 Lilin Lengkap dalam Box Mailer 25 × 20 × 11 cm + sekat silang",
-        boxSpec: "Mailer Sage-Kraft 25 × 20 × 11 cm",
-        savings: "Hemat Rp 27.000",
+        items: [
+          "4 Lilin Lengkap (Jar, Tabung, Pintu, Bulan)",
+          "Box Mailer 4 sekat silang",
+          "Kartu Eid, Candle Care & outer dus",
+        ],
+        boxSpec: "Mailer Box 25×20×11 cm",
+        savings: "Hemat Rp 27rb",
       },
       {
-        label: "Edisi Tas Rotan Mini Berornamen",
+        label: "Tas Rotan Mini",
         price: 215000,
-        contents: "4 Lilin Lengkap dalam Tas Rotan Mini 24×15×15 cm + bunga kering & hangtag kayu",
-        boxSpec: "Tas Rotan Tangkai Lipat 24 × 15 × 15 cm",
-        savings: "Hemat Rp 34.000",
+        items: [
+          "4 Lilin Lengkap (Jar, Tabung, Pintu, Bulan)",
+          "Tas Rotan Mini + bunga kering & hangtag kayu",
+          "Kartu Eid, Candle Care & outer dus",
+        ],
+        boxSpec: "Tas Rotan Mini 24×15×15 cm",
+        savings: "Hemat Rp 34rb",
       },
     ],
   },
@@ -332,138 +326,116 @@ export const PARCEL_VARIANTS: ParcelVariant[] = [
 
 export const SINGLE_PRODUCTS: SingleProduct[] = [
   {
-    id: "kopi-1l",
-    name: "Kopi Susu Matchya 1 Liter",
+    id: "drink-1l",
+    name: "Minuman Matchya 1 Liter",
     brand: "Matchya",
     category: "drink",
-    size: "T 25 × Ø 7,5 cm (RTD / DIY Kit)",
+    size: "Kopi Susu / Matcha / Milktea",
     price: 80000,
-    image: "/parcel/minuman-ekspedisi-diy-kit.jpg",
-    note: "Tersedia versi siap minum (Instan) atau DIY Kit konsentrat + UHT (Ekspedisi).",
   },
   {
-    id: "kopi-500ml",
-    name: "Kopi Susu Matchya 500 ml",
+    id: "drink-500ml",
+    name: "Minuman Matchya 500 ml",
     brand: "Matchya",
     category: "drink",
-    size: "T 13 cm (RTD / DIY Kit)",
+    size: "Kopi Susu / Matcha / Milktea",
     price: 50000,
-    image: "/parcel/varian-0-teduh-1minuman-1lilin.jpg",
-    note: "Ukuran favorit personal/keluarga kecil, segel induction + shrink band.",
   },
   {
     id: "amber-jar",
-    name: "Scented Candle Amber Jar 250 ml",
+    name: "Amber Jar Candle 250 ml",
     brand: "Flourish",
     category: "candle",
-    size: "Ø 7 × T 9 cm (Gelas Kaca)",
+    size: "Gelas kaca • Ø7 × 9 cm",
     price: 90000,
-    image: "/parcel/varian-2-harmoni-175k.jpg",
-    note: "100% soy wax dengan tutup hitam doff, dikemas honeycomb + inner box.",
   },
   {
     id: "candle-tabung",
-    name: "Scented Candle Tabung Pillar",
+    name: "Candle Tabung Pillar",
     brand: "Flourish",
     category: "candle",
-    size: "Ø 8 × T 7,5 cm",
+    size: "Ø8 × 7,5 cm",
     price: 40000,
-    image: "/parcel/varian-3-raya-signature-250k.jpg",
-    note: "Lilin silinder gading estetik dalam shrink wrap & inner box jendela.",
   },
   {
     id: "candle-pintu",
-    name: "Scented Candle Pintu Masjid",
+    name: "Candle Pintu Masjid",
     brand: "Flourish",
     category: "candle",
     size: "10 × 7 × 2,5 cm",
     price: 25000,
-    image: "/parcel/parcel-lilin-2pcs-duo.jpg",
-    note: "Siluet gerbang masjid khas Lebaran, aman di inner box pipih beralas shredded paper.",
   },
   {
     id: "candle-bulan",
-    name: "Scented Candle Bulan Sabit Masjid",
+    name: "Candle Bulan Sabit",
     brand: "Flourish",
     category: "candle",
-    size: "Ø 9 × 3 cm",
+    size: "Ø9 × 3 cm",
     price: 22000,
-    image: "/parcel/parcel-lilin-2pcs-duo.jpg",
-    note: "Detail kubah masjid di dalam bulan sabit, cocok untuk hadiah & dekorasi meja.",
   },
 ];
 
 export const CUSTOM_PACKAGING_OPTIONS: CustomPackagingOption[] = [
   {
     id: "box-small",
-    name: "Custom Box Small (Gable / Drawer)",
-    capacity: "Muat 2–3 item (maks. botol 500 ml)",
+    name: "Box Small",
+    capacity: "2–3 item (maks. botol 500 ml)",
     price: 28000,
-    desc: "Termasuk pita satin sage, kartu Eid Mubarak, inner proteksi & outer dus kirim.",
   },
   {
     id: "box-medium",
-    name: "Custom Box Medium (Mailer Sage-Kraft)",
-    capacity: "Muat 3–4 item + sekat presisi",
+    name: "Box Medium",
+    capacity: "3–4 item + sekat",
     price: 35000,
-    desc: "Box buka-atas cetak motif Lebaran + pita + kartu ucapan + proteksi ekspedisi.",
   },
   {
     id: "box-large",
-    name: "Custom Box Large (Window 31×15×31 cm)",
-    capacity: "Muat 4–6 item (termasuk botol 1 Liter)",
+    name: "Box Large",
+    capacity: "4–6 item (muat 1 Liter)",
     price: 45000,
-    desc: "Box jendela kubah 2 tingkat + handle + pita sage + kartu + outer dus double-wall.",
   },
   {
     id: "tas-rotan",
-    name: "Upgrade Tas Rotan Berornamen",
-    capacity: "Reusable • Muat 3–5 item",
+    name: "Tas Rotan",
+    capacity: "3–5 item • reusable + ornamen",
     price: 72000,
-    desc: "Tas rotan tangkai lipat + sabuk linen + bunga kering + hangtag kayu + outer dus.",
   },
 ];
 
-export const SHIPPING_SAFETY_CARDS = [
+export const SHIPPING_CARDS = [
   {
-    title: "DIY Kopi Susu Kit (Ekspedisi Reguler 2–4 Hari)",
-    badge: "JNE • J&T • SiCepat",
-    image: "/parcel/minuman-ekspedisi-diy-kit.jpg",
-    desc: "Untuk pengiriman luar kota reguler, kopi susu dikirim terpisah sebagai konsentrat kopi gula aren tersegel rapat + kotak Susu UHT pabrik yang dibalut paper sleeve 'Matchya — Fresh Milk Pairing' & kartu Cara Racik. 100% anti-basi dan tetap estetik.",
-  },
-  {
-    title: "Pouch Termal Kanvas Estetik (Kurir ≤ 24 Jam)",
-    badge: "Instan • Sameday • Paxel",
+    title: "Paket Minuman Segar",
+    badge: "Khusus Instan & Same-Day",
     image: "/parcel/minuman-ekspedisi-thermal-estetik.jpg",
-    desc: "Untuk kopi susu siap minum (RTD), tersedia opsi Pouch Termal Kain Kanvas krem-sage berlogo 'Matchya' dengan lapisan foil & 2 ice gel tersembunyi di dalam. Tidak terlihat seperti plastik foil biasa dan dapat dipakai ulang (add-on +Rp 35.000).",
+    desc: "Kopi Susu, Matcha, dan Milktea dikirim dingin siap minum dengan segel rapat. Tersedia add-on Pouch Termal Kanvas + Ice Gel (+Rp 35rb).",
   },
   {
-    title: "SOP 4 Lapis Proteksi Anti Pecah & Patah",
-    badge: "Double-Wall Outer Box",
+    title: "Paket Khusus Lilin",
+    badge: "Ekspedisi Seluruh Indonesia",
     image: "/parcel/panduan-kemasan-aman-ekspedisi.jpg",
-    desc: "Setiap lilin cetakan dibungkus shrink wrap + inner box beralas shredded paper padat, Amber Jar dibalut honeycomb wrap 2–3 lapis & dipisah sekat kardus, lalu seluruh box/tas rotan masuk outer dus double-wall berstiker Fragile.",
+    desc: "100% anti-basi. Dilapisi shrink wrap, inner box, honeycomb wrap, sekat kardus, dan outer box double-wall.",
   },
 ];
 
 export const SIGNATURE_COLLECTIONS = [
   {
     name: "Bouquet Candle",
-    subtitle: "Rangkaian bunga lilin beraroma lembut untuk kado spesial",
+    subtitle: "Rangkaian bunga lilin untuk hadiah spesial",
     image: "/close-bouquet.jpeg",
   },
   {
     name: "Mini Series",
-    subtitle: "Ukuran ringkas untuk meja kerja, kamar tidur, atau souvenir",
+    subtitle: "Ringkas untuk meja kerja & souvenir",
     image: "/mini.jpeg",
   },
   {
     name: "Dessert & Matcha",
-    subtitle: "Terinspirasi minuman & dessert hangat bergaya kafe",
+    subtitle: "Terinspirasi minuman & dessert kafe",
     image: "/matcha-cloud.jpeg",
   },
   {
     name: "Bloom Box",
-    subtitle: "Kotak hadiah premium berisi komposisi lilin artistik",
+    subtitle: "Kotak hadiah lilin artistik",
     image: "/bloom-box.jpeg",
   },
 ];
@@ -471,22 +443,22 @@ export const SIGNATURE_COLLECTIONS = [
 export const FRAGRANCE_NOTES = [
   {
     name: "Floral Garden",
-    notes: "Jasmine • White Tea • Soft Peony",
+    notes: "Jasmine • White Tea • Peony",
     image: "/grab-bouquet-white.jpeg",
   },
   {
     name: "Warm Sandalwood",
-    notes: "Sandalwood • Cedar • Soft Musk",
+    notes: "Sandalwood • Cedar • Musk",
     image: "/room.png",
   },
   {
     name: "Roasted Coffee",
-    notes: "Arabica Bean • Palm Sugar • Warm Cream",
+    notes: "Arabica • Palm Sugar • Cream",
     image: "/matcha.jpeg",
   },
   {
-    name: "Sweet Matcha & Vanilla",
-    notes: "Ceremonial Matcha • Milk • Vanilla Bean",
+    name: "Matcha & Vanilla",
+    notes: "Matcha • Milk • Vanilla Bean",
     image: "/matcha-cloud.jpeg",
   },
 ];
