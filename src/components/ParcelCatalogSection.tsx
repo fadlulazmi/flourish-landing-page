@@ -291,14 +291,14 @@ export default function ParcelCatalogSection() {
                       <button
                         key={opt.label}
                         onClick={() => setSelectedSubIdx(idx)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer flex items-center justify-between gap-1 ${
+                        className={`px-3 py-2 rounded-xl text-xs border transition cursor-pointer text-left ${
                           selectedSubIdx === idx
                             ? "bg-[#38523E] text-white border-[#38523E]"
                             : "bg-white text-[#3A2A20] border-[#DFD7C8] hover:border-[#38523E]"
                         }`}
                       >
-                        <span className="truncate">{opt.label}</span>
-                        <span className="shrink-0 opacity-90">{formatIDR(opt.price)}</span>
+                        <div className="font-semibold leading-tight">{opt.label}</div>
+                        <div className="opacity-90 mt-0.5">{formatIDR(opt.price)}</div>
                       </button>
                     ))}
                   </div>
