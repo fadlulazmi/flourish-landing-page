@@ -417,6 +417,63 @@ export const SHIPPING_CARDS = [
   },
 ];
 
+export interface MatchyaMenuItem {
+  name: string;
+  category: "Matcha" | "Milktea" | "Coffee";
+  price: number;
+  favorite?: boolean;
+  image: string;
+}
+
+export const MATCHYA_MENU: MatchyaMenuItem[] = [
+  {
+    name: "Matcha Latte",
+    category: "Matcha",
+    price: 15000,
+    favorite: true,
+    image: "/matchya/matcha-latte.jpg",
+  },
+  {
+    name: "Earl Grey Matcha",
+    category: "Matcha",
+    price: 17000,
+    image: "/matchya/earl-grey-matcha.jpg",
+  },
+  {
+    name: "Earl Grey Coldbrew Milktea",
+    category: "Milktea",
+    price: 15000,
+    favorite: true,
+    image: "/matchya/earl-grey-coldbrew-milktea.jpg",
+  },
+  {
+    name: "Kopi-Earlgrey Coldbrew",
+    category: "Coffee",
+    price: 17000,
+    image: "/matchya/kopi-earlgrey-coldbrew.jpg",
+  },
+  {
+    name: "Kopi Susu Aren",
+    category: "Coffee",
+    price: 16000,
+    favorite: true,
+    image: "/matchya/kopi-susu-aren.jpg",
+  },
+  {
+    name: "Kopi Seger Jeruk",
+    category: "Coffee",
+    price: 13000,
+    favorite: true,
+    image: "/matchya/kopi-seger-jeruk.jpg",
+  },
+  {
+    name: "Mont Blanc",
+    category: "Coffee",
+    price: 17000,
+    image: "/matchya/mont-blanc.jpg",
+  },
+];
+
 export const SIGNATURE_COLLECTIONS = [
   {
     name: "Bouquet",
