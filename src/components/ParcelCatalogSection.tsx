@@ -88,7 +88,7 @@ export default function ParcelCatalogSection() {
   };
 
   return (
-    <section id="parcel-lebaran" className="py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
+    <section id="parcel-lebaran" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
       <div className="max-w-7xl mx-auto">
         {/* Clean Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-8">

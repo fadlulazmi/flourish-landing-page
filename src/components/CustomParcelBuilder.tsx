@@ -105,7 +105,7 @@ export default function CustomParcelBuilder() {
   };
 
   return (
-    <section id="custom-parcel" className="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
+    <section id="custom-parcel" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-10">
           <p className="text-xs font-semibold tracking-widest uppercase text-[#8E5611] mb-2">

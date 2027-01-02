@@ -18,6 +18,7 @@ import {
   INSTAGRAM,
   SHIPPING_CARDS,
   SIGNATURE_COLLECTIONS,
+  REGULAR_CANDLE_CATALOG,
   FRAGRANCE_NOTES,
 } from "@/data/catalog";
 
@@ -216,7 +217,7 @@ export default function Home() {
       <CustomParcelBuilder />
 
       {/* PENGIRIMAN */}
-      <section id="pengiriman" className="py-16 sm:py-20 px-4 sm:px-6 bg-[#38523E] text-[#F8F5EF]">
+      <section id="pengiriman" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#38523E] text-[#F8F5EF]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#C7D8C3] mb-2">
@@ -259,12 +260,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* KOLEKSI REGULER */}
-      <section id="collection" className="py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
+      {/* KOLEKSI REGULER & KATALOG LILIN (NON-LEBARAN) */}
+      <section id="collection" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-              Signature Collection
+              Shop by Collection
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
               Koleksi Reguler Flourish by Nad
@@ -284,32 +285,106 @@ export default function Home() {
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#241B15]/85 via-[#241B15]/40 to-transparent text-white">
+                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#241B15]/80 via-[#241B15]/30 to-transparent text-white">
                   <h3 className="font-editorial text-xl font-semibold">{col.name}</h3>
-                  <p className="text-xs text-white/85 mt-0.5">{col.subtitle}</p>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Katalog Lilin Reguler (di luar edisi Lebaran, tanpa harga) */}
+          <div className="mt-16">
+            <div className="text-center max-w-xl mx-auto mb-10">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
+                Katalog Non-Lebaran
+              </p>
+              <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
+                Katalog Lilin Reguler
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {REGULAR_CANDLE_CATALOG.map((prod) => (
+                <article
+                  key={prod.name}
+                  className="group bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
+                >
+                  <div className="relative aspect-[4/3] bg-[#F5F0E6] overflow-hidden">
+                    <img
+                      src={prod.image}
+                      alt={prod.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    {prod.label && (
+                      <span className="absolute top-3 left-3 bg-white/92 backdrop-blur-xs text-[#38523E] text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
+                        {prod.label}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col">
+                    <h4 className="font-editorial text-lg font-semibold text-[#3A2A20] leading-snug">
+                      {prod.name}
+                    </h4>
+
+                    <div className="flex items-center gap-1 mt-1.5 mb-3">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`text-xs ${
+                            i < prod.rating ? "text-[#B99246]" : "text-[#DFD7C8]"
+                          }`}
+                        >
+                          ★
+                        </span>
+                      ))}
+                      <span className="text-xs text-[#6B645C] ml-1">({prod.reviews})</span>
+                    </div>
+
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-[#F0EAE0]">
+                      <div className="flex flex-wrap gap-1.5">
+                        {prod.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 rounded-md text-[11px] bg-[#F8F5EF] border border-[#E5DEC9] text-[#5E564E]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <a
+                        href={INSTAGRAM.flourish.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-[#38523E] hover:underline shrink-0"
+                      >
+                        DM →
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* KARAKTER AROMA */}
-      <section id="fragrance" className="py-16 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
+      {/* SHOP BY FRAGRANCE — dipertahankan sesuai versi web sebelumnya */}
+      <section id="fragrance" className="scroll-mt-20 py-16 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-              Pilihan Aroma
+              Shop by Fragrance
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
               Karakter Wangi Favorit
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {FRAGRANCE_NOTES.map((frag) => (
               <div key={frag.name} className="flex flex-col items-center text-center group">
-                <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden mb-3 border-4 border-[#E6EDE4] group-hover:border-[#38523E] transition">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden mb-4 border-4 border-[#E5DEC9] bg-white group-hover:border-[#38523E] transition">
                   <img
                     src={frag.image}
                     alt={frag.name}
@@ -319,7 +394,6 @@ export default function Home() {
                 <h3 className="font-editorial text-lg font-semibold text-[#3A2A20]">
                   {frag.name}
                 </h3>
-                <p className="text-xs text-[#6B645C] mt-0.5">{frag.notes}</p>
               </div>
             ))}
           </div>
@@ -327,7 +401,7 @@ export default function Home() {
       </section>
 
       {/* QUALITY & CANDLE CARE */}
-      <section id="specifications">
+      <section id="specifications" className="scroll-mt-20">
         <div className="relative py-20 px-4 sm:px-6 bg-[#241B15]">
           <img
             src="/room.png"

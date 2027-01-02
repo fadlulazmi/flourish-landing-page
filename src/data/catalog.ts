@@ -417,25 +417,105 @@ export const SHIPPING_CARDS = [
   },
 ];
 
+export interface RegularCandleItem {
+  name: string;
+  image: string;
+  label: string | null;
+  rating: number;
+  reviews: number;
+  tags: string[];
+}
+
+export const REGULAR_CANDLE_CATALOG: RegularCandleItem[] = [
+  {
+    name: "Pumpkin Spice 16 Oz Candle",
+    image:
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+    label: "Best-Seller",
+    rating: 5,
+    reviews: 62,
+    tags: ["Bakey", "Spiced"],
+  },
+  {
+    name: "Pumpkin Spice Bundle",
+    image:
+      "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80",
+    label: "Ships Free",
+    rating: 5,
+    reviews: 62,
+    tags: ["Bakey", "Spiced"],
+  },
+  {
+    name: "Fall Harvest 16 Oz Candle",
+    image:
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=80",
+    label: "Best-Seller",
+    rating: 5,
+    reviews: 98,
+    tags: ["Fruity", "Spiced"],
+  },
+  {
+    name: "Fall Harvest Bundle",
+    image:
+      "https://images.unsplash.com/photo-1607838660853-a2cf34eec5b9?auto=format&fit=crop&w=400&q=80",
+    label: "Ships Free",
+    rating: 4,
+    reviews: 98,
+    tags: ["Fruity", "Spiced"],
+  },
+  {
+    name: "Autumn Woods 16 Oz Candle",
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+    label: null,
+    rating: 5,
+    reviews: 54,
+    tags: ["Earthy", "Woody"],
+  },
+  {
+    name: "Autumn Woods Bundle",
+    image:
+      "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
+    label: "Ships Free",
+    rating: 4,
+    reviews: 54,
+    tags: ["Earthy", "Woody"],
+  },
+  {
+    name: "Pumpkin Bread 16 Oz Candle",
+    image:
+      "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80",
+    label: "Best-Seller",
+    rating: 5,
+    reviews: 77,
+    tags: ["Bakey", "Sweet"],
+  },
+  {
+    name: "Pumpkin Bread Bundle",
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+    label: "Ships Free",
+    rating: 4,
+    reviews: 77,
+    tags: ["Bakey", "Sweet"],
+  },
+];
+
 export const SIGNATURE_COLLECTIONS = [
   {
-    name: "Bouquet Candle",
-    subtitle: "Rangkaian bunga lilin untuk hadiah spesial",
+    name: "Bouquet",
     image: "/close-bouquet.jpeg",
   },
   {
-    name: "Mini Series",
-    subtitle: "Ringkas untuk meja kerja & souvenir",
+    name: "Mini",
     image: "/mini.jpeg",
   },
   {
-    name: "Dessert & Matcha",
-    subtitle: "Terinspirasi minuman & dessert kafe",
+    name: "Dessert",
     image: "/matcha-cloud.jpeg",
   },
   {
     name: "Bloom Box",
-    subtitle: "Kotak hadiah lilin artistik",
     image: "/bloom-box.jpeg",
   },
 ];
@@ -443,22 +523,18 @@ export const SIGNATURE_COLLECTIONS = [
 export const FRAGRANCE_NOTES = [
   {
     name: "Floral Garden",
-    notes: "Jasmine • White Tea • Peony",
-    image: "/grab-bouquet-white.jpeg",
+    image: "https://images.pexels.com/photos/530651/pexels-photo-530651.jpeg",
   },
   {
-    name: "Warm Sandalwood",
-    notes: "Sandalwood • Cedar • Musk",
-    image: "/room.png",
+    name: "Sandalwood",
+    image: "https://images.pexels.com/photos/15387681/pexels-photo-15387681.jpeg",
   },
   {
-    name: "Roasted Coffee",
-    notes: "Arabica • Palm Sugar • Cream",
-    image: "/matcha.jpeg",
+    name: "Coffee",
+    image: "https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg",
   },
   {
-    name: "Matcha & Vanilla",
-    notes: "Matcha • Milk • Vanilla Bean",
-    image: "/matcha-cloud.jpeg",
+    name: "Waffles",
+    image: "https://images.pexels.com/photos/2961958/pexels-photo-2961958.jpeg",
   },
 ];
