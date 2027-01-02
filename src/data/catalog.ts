@@ -449,22 +449,42 @@ export const MATCHYA_FLAVORS: MatchyaFlavorItem[] = [
   },
 ];
 
-export const SIGNATURE_COLLECTIONS = [
+export interface SignatureCollectionItem {
+  name: string;
+  subtitle: string;
+  image: string;
+}
+
+export const SIGNATURE_COLLECTIONS: SignatureCollectionItem[] = [
   {
-    name: "Bouquet",
-    image: "/close-bouquet.jpeg",
+    name: "Beauty in a Box",
+    subtitle: "Flower scented candle di dalam bloom box",
+    image: "/flourish/beauty-in-a-box.jpg",
   },
   {
-    name: "Mini",
+    name: "Big Bouquet",
+    subtitle: "Flower scented candle dalam bentuk bouquet besar",
+    image: "/flourish/big-bouquet.jpg",
+  },
+  {
+    name: "Simple Bouquet",
+    subtitle: "Flower scented candle dalam bentuk bouquet simple",
+    image: "/flourish/simple-bouquet.jpg",
+  },
+  {
+    name: "Latte / Ade Candle",
+    subtitle: "Scented candle berbentuk minuman latte",
+    image: "/flourish/latte-candle.jpg",
+  },
+  {
+    name: "Special Bloombox",
+    subtitle: "Simple bloombox dengan flower scented candle",
+    image: "/flourish/special-bloombox.jpg",
+  },
+  {
+    name: "Mini Series",
+    subtitle: "Lilin bunga mini untuk meja kerja & souvenir",
     image: "/mini.jpeg",
-  },
-  {
-    name: "Dessert",
-    image: "/matcha-cloud.jpeg",
-  },
-  {
-    name: "Bloom Box",
-    image: "/bloom-box.jpeg",
   },
 ];
 

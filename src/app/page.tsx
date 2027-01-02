@@ -263,33 +263,39 @@ export default function Home() {
 
       {/* KOLEKSI REGULER FLOURISH BY NAD */}
       <section id="collection" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-              Shop by Collection
+              Flourish by Nad • {INSTAGRAM.flourish.handle}
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1 mb-2">
               Koleksi Reguler Flourish by Nad
             </h2>
+            <p className="text-sm text-[#5E564E]">
+              Rangkaian scented candle buatan tangan untuk kado spesial maupun dekorasi ruang harian.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SIGNATURE_COLLECTIONS.map((col) => (
-              <div
+              <article
                 key={col.name}
-                className="group relative rounded-2xl overflow-hidden border border-[#E5DEC9] bg-white"
+                className="group bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
               >
-                <div className="aspect-[4/5] overflow-hidden">
+                <div className="aspect-[4/5] bg-[#F5F0E6] overflow-hidden">
                   <img
                     src={col.image}
                     alt={col.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#241B15]/80 via-[#241B15]/30 to-transparent text-white">
-                  <h3 className="font-editorial text-xl font-semibold">{col.name}</h3>
+                <div className="p-4 sm:p-5">
+                  <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#3A2A20] leading-snug">
+                    {col.name}
+                  </h3>
+                  <p className="text-xs text-[#5E564E] mt-1 leading-relaxed">{col.subtitle}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -484,11 +490,11 @@ export default function Home() {
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2.5">
             {[
               "/parcel/varian-0-teduh-1minuman-1lilin.jpg",
-              "/parcel/varian-tas-rotan-signature.jpg",
-              "/matcha-cloud.jpeg",
-              "/grab-bouquet-white.jpeg",
-              "/parcel/parcel-lilin-2pcs-duo.jpg",
-              "/bloom-box.jpeg",
+              "/flourish/beauty-in-a-box.jpg",
+              "/flourish/latte-candle.jpg",
+              "/flourish/big-bouquet.jpg",
+              "/flourish/simple-bouquet.jpg",
+              "/flourish/special-bloombox.jpg",
             ].map((img, i) => (
               <a
                 key={i}
