@@ -18,7 +18,6 @@ import {
   INSTAGRAM,
   SHIPPING_CARDS,
   SIGNATURE_COLLECTIONS,
-  REGULAR_CANDLE_CATALOG,
   FRAGRANCE_NOTES,
 } from "@/data/catalog";
 
@@ -260,7 +259,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* KOLEKSI REGULER & KATALOG LILIN (NON-LEBARAN) */}
+      {/* KOLEKSI REGULER FLOURISH BY NAD */}
       <section id="collection" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
@@ -290,81 +289,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Katalog Lilin Reguler (di luar edisi Lebaran, tanpa harga) */}
-          <div className="mt-16">
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-                Katalog Non-Lebaran
-              </p>
-              <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
-                Katalog Lilin Reguler
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {REGULAR_CANDLE_CATALOG.map((prod) => (
-                <article
-                  key={prod.name}
-                  className="group bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
-                >
-                  <div className="relative aspect-[4/3] bg-[#F5F0E6] overflow-hidden">
-                    <img
-                      src={prod.image}
-                      alt={prod.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    {prod.label && (
-                      <span className="absolute top-3 left-3 bg-white/92 backdrop-blur-xs text-[#38523E] text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
-                        {prod.label}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-4 flex-1 flex flex-col">
-                    <h4 className="font-editorial text-lg font-semibold text-[#3A2A20] leading-snug">
-                      {prod.name}
-                    </h4>
-
-                    <div className="flex items-center gap-1 mt-1.5 mb-3">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <span
-                          key={i}
-                          className={`text-xs ${
-                            i < prod.rating ? "text-[#B99246]" : "text-[#DFD7C8]"
-                          }`}
-                        >
-                          ★
-                        </span>
-                      ))}
-                      <span className="text-xs text-[#6B645C] ml-1">({prod.reviews})</span>
-                    </div>
-
-                    <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-[#F0EAE0]">
-                      <div className="flex flex-wrap gap-1.5">
-                        {prod.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 rounded-md text-[11px] bg-[#F8F5EF] border border-[#E5DEC9] text-[#5E564E]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <a
-                        href={INSTAGRAM.flourish.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-semibold text-[#38523E] hover:underline shrink-0"
-                      >
-                        DM →
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </div>
       </section>
