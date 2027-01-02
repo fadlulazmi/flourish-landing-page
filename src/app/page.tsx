@@ -8,37 +8,52 @@ import {
   IconBottle,
   IconCandle,
   IconBrandInstagram,
+  IconBrandWhatsapp,
   IconMenu2,
   IconFlame,
   IconArrowRight,
+  IconMapPin,
+  IconClock,
 } from "@tabler/icons-react";
 import ParcelCatalogSection from "@/components/ParcelCatalogSection";
 import CustomParcelBuilder from "@/components/CustomParcelBuilder";
 import {
+  MatchyaFlavorsSection,
+  RegularCollectionsSection,
+} from "@/components/InteractiveGalleries";
+import {
   INSTAGRAM,
+  WHATSAPP,
+  STORE_INFO,
   SHIPPING_CARDS,
-  SIGNATURE_COLLECTIONS,
-  MATCHYA_FLAVORS,
   FRAGRANCE_NOTES,
+  buildWhatsAppUrl,
 } from "@/data/catalog";
 
 const NAV_LINKS = [
   { label: "Parcel Lebaran", href: "#parcel-lebaran", highlight: true },
+  { label: "Varian Matchya", href: "#matchya-menu" },
   { label: "Custom", href: "#custom-parcel" },
   { label: "Pengiriman", href: "#pengiriman" },
   { label: "Koleksi", href: "#collection" },
-  { label: "Varian Matchya", href: "#matchya-menu" },
   { label: "Care", href: "#specifications" },
 ];
+
+const GENERAL_WA_URL = buildWhatsAppUrl(
+  "Halo Flourish by Nad × Matchya, saya ingin bertanya tentang pemesanan Parcel Lebaran / produk reguler."
+);
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="bg-[#F8F5EF] min-h-screen text-[#2D2926] w-full">
-      {/* Slim Announcement Bar */}
+      {/* Operational Announcement Bar */}
       <div className="bg-[#38523E] text-[#F8F5EF] text-center py-2 px-4 text-xs tracking-wide">
-        PO <strong>Parcel Lebaran Matchya × Flourish</strong> • Mulai <strong>Rp 65.000</strong>
+        <span className="font-medium">
+          Kirim dari <strong>{STORE_INFO.origin}</strong> • Instan {STORE_INFO.instantHours} •
+          Same-Day {STORE_INFO.samedayHours}
+        </span>
       </div>
 
       {/* Sticky Header */}
@@ -54,20 +69,20 @@ export default function Home() {
               <div className="font-editorial text-lg font-bold tracking-wider text-[#38523E] leading-none">
                 FLOURISH BY NAD
               </div>
-              <div className="text-[10px] tracking-widest text-[#7B4A36] uppercase mt-0.5">
+              <div className="text-xs tracking-wider text-[#7B4A36] uppercase mt-0.5">
                 Scented Candle with Style
               </div>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#3A2A20]">
+          <nav className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#3A2A20]">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className={
                   item.highlight
-                    ? "px-3.5 py-1.5 rounded-full bg-[#E6EDE4] text-[#38523E] font-semibold hover:bg-[#38523E] hover:text-white transition"
+                    ? "px-3.5 py-1.5 rounded-full bg-[#E6EDE4] text-[#2C4532] font-semibold hover:bg-[#38523E] hover:text-white transition"
                     : "hover:text-[#38523E] transition"
                 }
               >
@@ -78,12 +93,12 @@ export default function Home() {
 
           <div className="flex items-center gap-2">
             <a
-              href={INSTAGRAM.flourish.url}
+              href={GENERAL_WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#38523E] hover:bg-[#2C4231] text-white text-xs font-semibold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#255C3B] hover:bg-[#1D4A2F] text-white text-xs font-semibold transition"
             >
-              <IconBrandInstagram size={15} /> {INSTAGRAM.flourish.handle}
+              <IconBrandWhatsapp size={16} /> Pesan WA
             </a>
             <button
               aria-label="Menu"
@@ -121,10 +136,18 @@ export default function Home() {
           ))}
           <div className="pt-4 mt-2 border-t border-[#E5DEC9] flex flex-col gap-2">
             <a
+              href={GENERAL_WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2.5 px-4 rounded-xl bg-[#255C3B] text-white text-xs font-semibold flex items-center justify-center gap-2"
+            >
+              <IconBrandWhatsapp size={16} /> Pesan via WhatsApp
+            </a>
+            <a
               href={INSTAGRAM.flourish.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 px-4 rounded-xl bg-[#38523E] text-white text-xs font-semibold flex items-center justify-center gap-2"
+              className="py-2.5 px-4 rounded-xl border border-[#38523E] text-[#38523E] text-xs font-semibold flex items-center justify-center gap-2"
             >
               <IconBrandInstagram size={15} /> {INSTAGRAM.flourish.handle}
             </a>
@@ -142,9 +165,9 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="bg-gradient-to-br from-[#F8F5EF] via-[#F4EFE4] to-[#E6EDE4]/60 border-b border-[#E5DEC9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-18 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#48634B]">
               @matchyataste × @flourish.bynad • Edisi Lebaran
             </p>
 
@@ -153,7 +176,7 @@ export default function Home() {
               <span className="italic text-[#38523E]">Satu Bingkisan Raya</span>
             </h1>
 
-            <p className="text-base text-[#595149] leading-relaxed max-w-lg">
+            <p className="text-base text-[#575049] leading-relaxed max-w-lg">
               Perpaduan <em>soy wax scented candle</em> dan minuman segar Matcha Latte, Earl Grey
               Milktea, serta Kopi Susu Aren. Mulai <strong>Rp 65.000</strong>.
             </p>
@@ -166,75 +189,99 @@ export default function Home() {
                 Lihat Katalog <IconArrowRight size={16} />
               </a>
               <a
-                href="#custom-parcel"
-                className="px-6 py-3 rounded-full bg-white hover:bg-[#EFEAE0] text-[#3A2A20] border border-[#D4CBB9] text-sm font-semibold transition"
+                href={GENERAL_WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full bg-white hover:bg-[#EFEAE0] text-[#255C3B] border border-[#255C3B]/40 text-sm font-semibold inline-flex items-center gap-2 transition"
               >
-                Racik Custom
+                <IconBrandWhatsapp size={17} /> Pesan WhatsApp
               </a>
             </div>
           </div>
 
+          {/* Clickable Hero Visuals (compact 2-card on mobile so catalog stays close) */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-3.5">
             <div className="space-y-3.5">
-              <div className="rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm">
+              <a
+                href="#parcel-lebaran"
+                aria-label="Lihat Raya Signature Box"
+                className="block rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm group"
+              >
                 <img
                   src="/parcel/varian-3-raya-signature-250k.jpg"
                   alt="Raya Signature Box"
-                  className="w-full aspect-square object-cover"
+                  fetchPriority="high"
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition duration-500"
                 />
-              </div>
-              <div className="rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm">
+              </a>
+              <a
+                href="#parcel-lebaran"
+                aria-label="Lihat Paket Teduh Duo"
+                className="hidden sm:block rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm group"
+              >
                 <img
                   src="/parcel/varian-0-teduh-1minuman-1lilin.jpg"
                   alt="Paket Teduh Duo 1+1"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition duration-500"
                 />
-              </div>
+              </a>
             </div>
-            <div className="space-y-3.5 pt-6">
-              <div className="rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm">
+            <div className="space-y-3.5 sm:pt-6">
+              <a
+                href="#parcel-lebaran"
+                aria-label="Lihat Edisi Tas Rotan"
+                className="block rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm group"
+              >
                 <img
                   src="/parcel/varian-tas-rotan-signature.jpg"
                   alt="Edisi Tas Rotan"
-                  className="w-full aspect-square object-cover"
+                  fetchPriority="high"
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition duration-500"
                 />
-              </div>
-              <div className="rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm">
+              </a>
+              <a
+                href="#parcel-lebaran"
+                aria-label="Lihat Serene Trio Khusus Lilin"
+                className="hidden sm:block rounded-2xl overflow-hidden border border-[#DFD7C8] bg-white shadow-sm group"
+              >
                 <img
                   src="/parcel/parcel-lilin-3pcs-trio.jpg"
                   alt="Serene Trio Khusus Lilin"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition duration-500"
                 />
-              </div>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* KATALOG PARCEL LEBARAN */}
+      {/* 1. KATALOG PARCEL LEBARAN */}
       <ParcelCatalogSection />
 
-      {/* CUSTOM PARCEL BUILDER */}
+      {/* 2. VARIAN RASA MINUMAN MATCHYA (dekat dengan parcel & custom!) */}
+      <MatchyaFlavorsSection />
+
+      {/* 3. CUSTOM PARCEL BUILDER */}
       <CustomParcelBuilder />
 
-      {/* PENGIRIMAN */}
+      {/* 4. ATURAN & JAM PENGIRIMAN */}
       <section id="pengiriman" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#38523E] text-[#F8F5EF]">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#C7D8C3] mb-2">
-              Aturan Pengiriman
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#DCE5D9] mb-2">
+              Aturan &amp; Jam Pengiriman
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-white mb-2">
               Segar di Tujuan, Aman di Perjalanan
             </h2>
-            <p className="text-sm text-[#DCE5D9]">
-              Minuman segar dikirim khusus Instan &amp; Same-Day. Paket khusus lilin siap kirim ke
-              seluruh Indonesia.
+            <p className="text-sm text-[#E4ECE2]">
+              Seluruh pesanan diproduksi &amp; dikirim dari{" "}
+              <strong>{STORE_INFO.origin}</strong>.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SHIPPING_CARDS.map((card) => (
+            {SHIPPING_CARDS.map((card, idx) => (
               <div
                 key={card.title}
                 className="bg-[#FAF8F4] text-[#2D2926] rounded-2xl overflow-hidden shadow-md flex flex-col"
@@ -243,17 +290,42 @@ export default function Home() {
                   <img
                     src={card.image}
                     alt={card.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-5">
-                  <span className="inline-block bg-[#E6EDE4] text-[#38523E] text-[11px] font-semibold px-3 py-1 rounded-full mb-2.5">
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="self-start inline-block bg-[#E6EDE4] text-[#2C4532] text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
                     {card.badge}
                   </span>
                   <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20] mb-1.5">
                     {card.title}
                   </h3>
                   <p className="text-sm text-[#544D46] leading-relaxed">{card.desc}</p>
+
+                  <div className="mt-4 pt-3 border-t border-[#E5DEC9] text-xs text-[#48634B] font-medium space-y-1">
+                    {idx === 0 ? (
+                      <>
+                        <div className="flex items-center gap-1.5">
+                          <IconClock size={14} className="shrink-0" />
+                          <span>
+                            Instan: <strong>{STORE_INFO.instantHours}</strong> • Same-Day:{" "}
+                            <strong>{STORE_INFO.samedayHours}</strong>
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <IconMapPin size={14} className="shrink-0" />
+                          <span>Asal: {STORE_INFO.origin}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex items-center gap-1.5">
+                        <IconMapPin size={14} className="shrink-0" />
+                        <span>Dikirim dari {STORE_INFO.origin} ke seluruh Indonesia</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -261,108 +333,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* KOLEKSI REGULER FLOURISH BY NAD */}
-      <section id="collection" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-              Flourish by Nad • {INSTAGRAM.flourish.handle}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1 mb-2">
-              Koleksi Reguler Flourish by Nad
-            </h2>
-            <p className="text-sm text-[#5E564E]">
-              Rangkaian scented candle buatan tangan untuk kado spesial maupun dekorasi ruang harian.
-            </p>
-          </div>
+      {/* 5. KOLEKSI REGULER FLOURISH BY NAD (Interaktif) */}
+      <RegularCollectionsSection />
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {SIGNATURE_COLLECTIONS.map((col) => (
-              <article
-                key={col.name}
-                className="group bg-white rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
-              >
-                <div className="aspect-[4/5] bg-[#F5F0E6] overflow-hidden">
-                  <img
-                    src={col.image}
-                    alt={col.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                </div>
-                <div className="p-4 sm:p-5">
-                  <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#3A2A20] leading-snug">
-                    {col.name}
-                  </h3>
-                  <p className="text-xs text-[#5E564E] mt-1 leading-relaxed">{col.subtitle}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* VARIAN RASA MINUMAN MATCHYA (BOTOL 1L, TANPA HARGA) */}
-      <section id="matchya-menu" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-white border-t border-[#E6DFD3]">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
-              Matchya • {INSTAGRAM.matchya.handle}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1 mb-2">
-              Varian Rasa Minuman Matchya
-            </h2>
-            <p className="text-sm text-[#5E564E]">
-              <em>Find your perfect match in our brew</em> — pilihan rasa segar botol 500 ml &amp; 1
-              Liter untuk Instan &amp; Same-Day.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {MATCHYA_FLAVORS.map((drink) => (
-              <article
-                key={drink.name}
-                className="group bg-[#FAF8F4] rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
-              >
-                <div className="aspect-[3/4] bg-[#F5F0E6] overflow-hidden">
-                  <img
-                    src={drink.image}
-                    alt={`${drink.name} Botol 1 Liter Matchya`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6E8A6E]">
-                    {drink.category} • Botol 1 L / 500 ml
-                  </span>
-                  <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20] leading-snug mt-1">
-                    {drink.name}
-                  </h3>
-                  <p className="text-xs text-[#5E564E] leading-relaxed mt-2">
-                    {drink.tastingNote}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <a
-              href={INSTAGRAM.matchya.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#38523E] text-[#38523E] hover:bg-[#38523E] hover:text-white text-xs font-semibold transition"
-            >
-              <IconBrandInstagram size={15} /> Lihat Matchya di {INSTAGRAM.matchya.handle}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SHOP BY FRAGRANCE — dipertahankan sesuai versi web sebelumnya */}
-      <section id="fragrance" className="scroll-mt-20 py-16 px-4 sm:px-6 bg-[#F8F5EF] border-y border-[#E6DFD3]">
+      {/* 6. SHOP BY FRAGRANCE — dipertahankan sesuai versi web sebelumnya */}
+      <section id="fragrance" className="scroll-mt-20 py-16 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#48634B]">
               Shop by Fragrance
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1">
@@ -372,12 +350,14 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {FRAGRANCE_NOTES.map((frag) => (
-              <div key={frag.name} className="flex flex-col items-center text-center group">
-                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden mb-4 border-4 border-[#E5DEC9] bg-white group-hover:border-[#38523E] transition">
+              <div key={frag.name} className="flex flex-col items-center text-center">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden mb-4 border-4 border-[#E5DEC9] bg-white">
                   <img
                     src={frag.image}
                     alt={frag.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <h3 className="font-editorial text-lg font-semibold text-[#3A2A20]">
@@ -389,12 +369,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* QUALITY & CANDLE CARE */}
+      {/* 7. QUALITY & CANDLE CARE */}
       <section id="specifications" className="scroll-mt-20">
         <div className="relative py-20 px-4 sm:px-6 bg-[#241B15]">
           <img
-            src="/room.png"
+            src="/room.jpg"
             alt="Flourish by Nad"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover opacity-40"
           />
           <div className="relative z-10 max-w-2xl mx-auto text-center text-white space-y-3">
@@ -431,14 +413,14 @@ export default function Home() {
                     <h3 className="font-editorial text-lg font-semibold text-[#3A2A20]">
                       {feat.title}
                     </h3>
-                    <p className="text-xs text-[#6B645C] mt-1">{feat.desc}</p>
+                    <p className="text-xs text-[#575049] mt-1">{feat.desc}</p>
                   </div>
                 );
               })}
             </div>
 
             <div className="bg-white rounded-2xl border border-[#DFD7C8] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="w-11 h-11 rounded-xl bg-[#FDF3E7] text-[#8E5611] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#FDF3E7] text-[#8A500B] flex items-center justify-center shrink-0">
                 <IconFlame size={22} />
               </div>
               <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#544D46]">
@@ -467,7 +449,7 @@ export default function Home() {
             <h2 className="font-editorial text-3xl font-semibold text-[#3A2A20]">
               We Love a Cozy Moment
             </h2>
-            <p className="text-xs text-[#5E564E] mt-1.5">
+            <p className="text-xs text-[#575049] mt-1.5">
               <a
                 href={INSTAGRAM.flourish.url}
                 target="_blank"
@@ -506,6 +488,8 @@ export default function Home() {
                 <img
                   src={img}
                   alt={`Galeri ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
               </a>
@@ -517,26 +501,45 @@ export default function Home() {
       {/* FOOTER */}
       <footer className="bg-[#2C3F30] text-[#E6EDE4] py-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
-          <div className="flex items-center gap-3">
-            <img
-              src="/flourish-logo.jpeg"
-              alt="Flourish by Nad"
-              className="w-10 h-10 rounded-full object-cover border border-white/30"
-            />
-            <div>
-              <div className="font-editorial text-xl font-bold text-white">Flourish by Nad</div>
-              <div className="text-xs text-[#C6D5C3]">
-                Scented Candle with Style • Kolaborasi Lebaran bersama Matchya
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <img
+                src="/flourish-logo.jpeg"
+                alt="Flourish by Nad"
+                className="w-10 h-10 rounded-full object-cover border border-white/30"
+              />
+              <div>
+                <div className="font-editorial text-xl font-bold text-white">Flourish by Nad</div>
+                <div className="text-xs text-[#DCE5D9]">
+                  Scented Candle with Style • Kolaborasi Lebaran bersama Matchya
+                </div>
               </div>
+            </div>
+            <div className="text-xs text-[#DCE5D9] flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+              <span className="inline-flex items-center gap-1">
+                <IconMapPin size={14} /> {STORE_INFO.origin}
+              </span>
+              <span>•</span>
+              <span>Instan {STORE_INFO.instantHours}</span>
+              <span>•</span>
+              <span>Same-Day {STORE_INFO.samedayHours}</span>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
             <a
+              href={GENERAL_WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-full bg-white text-[#255C3B] text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#E6EDE4] transition"
+            >
+              <IconBrandWhatsapp size={16} /> {WHATSAPP.display}
+            </a>
+            <a
               href={INSTAGRAM.flourish.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-white text-[#2C3F30] text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#E6EDE4] transition"
+              className="px-4 py-2 rounded-full border border-white/40 text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-white/10 transition"
             >
               <IconBrandInstagram size={15} /> {INSTAGRAM.flourish.handle}
             </a>
@@ -551,7 +554,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#B6C7B3]">
+        <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#C6D5C3]">
           <div>© 2027 Flourish by Nad × Matchya</div>
           <div>Hand-Poured in Indonesia</div>
         </div>

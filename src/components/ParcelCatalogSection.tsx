@@ -7,9 +7,11 @@ import {
   IconCheck,
   IconCopy,
   IconBrandInstagram,
+  IconBrandWhatsapp,
   IconTruck,
   IconBolt,
   IconArrowRight,
+  IconMapPin,
 } from "@tabler/icons-react";
 import {
   PARCEL_VARIANTS,
@@ -17,6 +19,8 @@ import {
   ParcelVariant,
   DrinkFlavor,
   INSTAGRAM,
+  STORE_INFO,
+  buildWhatsAppUrl,
   formatIDR,
 } from "@/data/catalog";
 
@@ -75,16 +79,23 @@ export default function ParcelCatalogSection() {
       await navigator.clipboard.writeText(buildOrderMessage());
       notifications.show({
         title: "Format pesanan disalin",
-        message: "Tempel langsung ke DM @flourish.bynad atau @matchyataste.",
+        message: "Tempel ke WhatsApp atau DM @flourish.bynad / @matchyataste.",
         color: "teal",
       });
     } catch {
       notifications.show({
         title: "Gagal menyalin",
-        message: "Silakan hubungi kami langsung via DM Instagram.",
+        message: "Gunakan tombol Pesan via WhatsApp langsung.",
         color: "yellow",
       });
     }
+  };
+
+  const jumpToFlavors = () => {
+    setSelectedParcel(null);
+    setTimeout(() => {
+      document.querySelector("#matchya-menu")?.scrollIntoView({ behavior: "smooth" });
+    }, 120);
   };
 
   return (
@@ -92,15 +103,24 @@ export default function ParcelCatalogSection() {
       <div className="max-w-7xl mx-auto">
         {/* Clean Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E] mb-2">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#48634B] mb-2">
             Edisi Idul Fitri • Matchya × Flourish
           </p>
           <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#3A2A20] mb-2.5">
             Katalog Parcel Lebaran
           </h2>
-          <p className="text-sm text-[#5E564E]">
+          <p className="text-sm text-[#575049]">
             Paket minuman khusus <strong>Instan &amp; Same-Day</strong> • Paket khusus lilin siap{" "}
             <strong>Ekspedisi Nasional</strong>.
+          </p>
+          <p className="mt-2 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#48634B] font-medium">
+            <span className="inline-flex items-center gap-1">
+              <IconMapPin size={14} /> {STORE_INFO.origin}
+            </span>
+            <span>•</span>
+            <span>Instan {STORE_INFO.instantHours}</span>
+            <span>•</span>
+            <span>Same-Day {STORE_INFO.samedayHours}</span>
           </p>
         </div>
 
@@ -146,10 +166,12 @@ export default function ParcelCatalogSection() {
                 <img
                   src={parcel.image}
                   alt={parcel.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
                 {parcel.tag && (
-                  <span className="absolute top-3 left-3 bg-white/92 backdrop-blur-xs text-[#38523E] text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
+                  <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#2E4634] text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
                     {parcel.tag}
                   </span>
                 )}
@@ -159,7 +181,7 @@ export default function ParcelCatalogSection() {
                 <h3 className="font-editorial text-xl font-semibold text-[#3A2A20] leading-snug">
                   {parcel.name}
                 </h3>
-                <p className="text-xs text-[#6B645C] mt-1 line-clamp-1">
+                <p className="text-xs text-[#575049] mt-1 line-clamp-1">
                   {parcel.shortDesc}
                 </p>
 
@@ -170,18 +192,18 @@ export default function ParcelCatalogSection() {
                 <div className="mt-auto pt-3 flex items-center justify-between border-t border-[#F0EAE0] text-xs">
                   <span
                     className={`inline-flex items-center gap-1 font-medium ${
-                      parcel.category === "mix" ? "text-[#8E5611]" : "text-[#2A623D]"
+                      parcel.category === "mix" ? "text-[#8A500B]" : "text-[#255936]"
                     }`}
                   >
                     {parcel.category === "mix" ? (
-                      <IconBolt size={13} />
+                      <IconBolt size={14} />
                     ) : (
-                      <IconTruck size={13} />
+                      <IconTruck size={14} />
                     )}
                     {parcel.delivery}
                   </span>
                   <span className="text-[#38523E] font-semibold inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition">
-                    Detail <IconArrowRight size={13} />
+                    Detail <IconArrowRight size={14} />
                   </span>
                 </div>
               </div>
@@ -190,7 +212,7 @@ export default function ParcelCatalogSection() {
         </div>
       </div>
 
-      {/* Streamlined, Airy Detail Modal */}
+      {/* Streamlined Detail Modal with 1-Click WhatsApp CTA */}
       <Modal
         opened={!!selectedParcel}
         onClose={() => setSelectedParcel(null)}
@@ -213,28 +235,34 @@ export default function ParcelCatalogSection() {
                   className="w-full aspect-[4/3] object-cover"
                 />
               </div>
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
+              <div className="flex flex-wrap gap-1.5 text-xs">
                 <span
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-medium ${
                     selectedParcel.category === "mix"
-                      ? "bg-[#FDF3E7] text-[#8E5611]"
+                      ? "bg-[#FDF3E7] text-[#8A500B]"
                       : "bg-[#E6F2EA] text-[#225735]"
                   }`}
                 >
                   {selectedParcel.category === "mix" ? (
-                    <IconBolt size={12} />
+                    <IconBolt size={13} />
                   ) : (
-                    <IconTruck size={12} />
+                    <IconTruck size={13} />
                   )}
                   {selectedParcel.delivery}
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#F5F0E6] text-[#5E564E]">
+                <span className="px-2.5 py-1 rounded-full bg-[#F5F0E6] text-[#575049]">
                   {activeBoxSpec}
                 </span>
               </div>
+              {selectedParcel.category === "mix" && (
+                <p className="text-xs text-[#575049]">
+                  Asal {STORE_INFO.origin} • Instan {STORE_INFO.instantHours}, Same-Day{" "}
+                  {STORE_INFO.samedayHours}.
+                </p>
+              )}
             </div>
 
-            {/* Right: Crisp Info, Pill Selectors, Actions */}
+            {/* Right: Crisp Info, Pill Selectors, 1-Click WA CTA */}
             <div className="md:col-span-7 space-y-4">
               <div>
                 <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#3A2A20] leading-tight">
@@ -245,7 +273,7 @@ export default function ParcelCatalogSection() {
                     {formatIDR(activePrice)}
                   </span>
                   {activeSavings && (
-                    <span className="text-xs font-medium text-[#9A5B13]">
+                    <span className="text-xs font-semibold text-[#8A500B]">
                       {activeSavings}
                     </span>
                   )}
@@ -255,7 +283,7 @@ export default function ParcelCatalogSection() {
               {/* Sub-option Pills */}
               {selectedParcel.subOptions && (
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] mb-1.5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#575049] mb-1.5">
                     Pilih Varian
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -280,8 +308,17 @@ export default function ParcelCatalogSection() {
               {/* Drink Flavor Picker (Mix Only) */}
               {selectedParcel.category === "mix" && (
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] mb-1.5">
-                    Pilihan Minuman
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#575049]">
+                      Pilihan Minuman
+                    </span>
+                    <button
+                      type="button"
+                      onClick={jumpToFlavors}
+                      className="text-xs font-semibold text-[#38523E] hover:underline cursor-pointer"
+                    >
+                      Lihat foto rasa ↓
+                    </button>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {DRINK_FLAVORS.map((flavor) => (
@@ -303,29 +340,37 @@ export default function ParcelCatalogSection() {
 
               {/* Minimal Contents List */}
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6B645C] mb-1.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#575049] mb-1.5">
                   Isi Paket
                 </div>
                 <ul className="space-y-1 text-xs text-[#4F4740]">
                   {activeItems.map((item, i) => (
                     <li key={i} className="flex items-center gap-2">
-                      <IconCheck size={13} className="text-[#38523E] shrink-0" />
+                      <IconCheck size={14} className="text-[#38523E] shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Clean CTA */}
+              {/* Primary 1-Click WhatsApp CTA + Secondary Copy/IG */}
               <div className="pt-2 space-y-2.5">
-                <button
-                  onClick={handleCopyOrder}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#38523E] hover:bg-[#2C4231] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                <a
+                  href={buildWhatsAppUrl(buildOrderMessage())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#255C3B] hover:bg-[#1D4A2F] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-xs"
                 >
-                  <IconCopy size={16} /> Salin Format Pesanan
-                </button>
-                <div className="flex items-center justify-center gap-3 text-xs text-[#6B645C] whitespace-nowrap">
-                  <span>DM:</span>
+                  <IconBrandWhatsapp size={18} /> Pesan via WhatsApp
+                </a>
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#575049]">
+                  <button
+                    onClick={handleCopyOrder}
+                    className="inline-flex items-center gap-1 font-semibold text-[#38523E] hover:underline cursor-pointer"
+                  >
+                    <IconCopy size={14} /> Salin format
+                  </button>
+                  <span>•</span>
                   <a
                     href={INSTAGRAM.flourish.url}
                     target="_blank"

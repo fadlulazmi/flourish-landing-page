@@ -7,6 +7,7 @@ import {
   IconMinus,
   IconCopy,
   IconBrandInstagram,
+  IconBrandWhatsapp,
   IconSnowflake,
   IconRefresh,
   IconBolt,
@@ -18,6 +19,8 @@ import {
   DRINK_FLAVORS,
   DrinkFlavor,
   INSTAGRAM,
+  STORE_INFO,
+  buildWhatsAppUrl,
   formatIDR,
 } from "@/data/catalog";
 
@@ -92,29 +95,29 @@ export default function CustomParcelBuilder() {
       await navigator.clipboard.writeText(buildCustomSummary());
       notifications.show({
         title: "Ringkasan disalin",
-        message: "Kirim ke DM @flourish.bynad atau @matchyataste.",
+        message: "Tempel ke WhatsApp atau DM @flourish.bynad / @matchyataste.",
         color: "teal",
       });
     } catch {
       notifications.show({
         title: "Gagal menyalin",
-        message: "Silakan hubungi kami via DM Instagram.",
+        message: "Gunakan tombol Pesan via WhatsApp langsung.",
         color: "yellow",
       });
     }
   };
 
   return (
-    <section id="custom-parcel" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-[#E6DFD3]">
+    <section id="custom-parcel" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-[#F8F5EF] border-t border-[#E6DFD3]">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-10">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#8E5611] mb-2">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#8A500B] mb-2">
             Build Your Own Hamper
           </p>
           <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#3A2A20] mb-2">
             Racik Custom Parcel
           </h2>
-          <p className="text-sm text-[#5E564E]">
+          <p className="text-sm text-[#575049]">
             Pilih produk satuan, rasa minuman, dan kemasan sesuai kebutuhan.
           </p>
         </div>
@@ -130,9 +133,9 @@ export default function CustomParcelBuilder() {
                 </h3>
                 <button
                   onClick={resetBuilder}
-                  className="text-xs text-[#6B645C] hover:text-[#38523E] flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-[#575049] hover:text-[#38523E] flex items-center gap-1 cursor-pointer font-medium"
                 >
-                  <IconRefresh size={13} /> Reset
+                  <IconRefresh size={14} /> Reset
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -143,15 +146,15 @@ export default function CustomParcelBuilder() {
                       key={prod.id}
                       className={`p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${
                         qty > 0
-                          ? "bg-[#F4F8F3] border-[#38523E]"
-                          : "bg-[#FAF8F4] border-[#E5DEC9]"
+                          ? "bg-[#EFF5EE] border-[#38523E]"
+                          : "bg-white border-[#E5DEC9]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="font-semibold text-sm text-[#3A2A20] leading-snug">
                           {prod.name}
                         </div>
-                        <div className="text-[11px] text-[#6B645C]">{prod.size}</div>
+                        <div className="text-xs text-[#575049]">{prod.size}</div>
                         <div className="text-sm font-bold text-[#38523E] mt-0.5">
                           {formatIDR(prod.price)}
                         </div>
@@ -160,9 +163,9 @@ export default function CustomParcelBuilder() {
                         <button
                           aria-label={`Kurangi ${prod.name}`}
                           onClick={() => updateQty(prod.id, -1)}
-                          className="w-7 h-7 rounded-lg border border-[#D4CBB9] bg-white hover:bg-[#EFEAE0] flex items-center justify-center text-[#3A2A20] cursor-pointer"
+                          className="w-8 h-8 rounded-lg border border-[#D4CBB9] bg-white hover:bg-[#EFEAE0] flex items-center justify-center text-[#3A2A20] cursor-pointer"
                         >
-                          <IconMinus size={13} />
+                          <IconMinus size={14} />
                         </button>
                         <span className="w-5 text-center text-sm font-bold text-[#3A2A20]">
                           {qty}
@@ -170,9 +173,9 @@ export default function CustomParcelBuilder() {
                         <button
                           aria-label={`Tambah ${prod.name}`}
                           onClick={() => updateQty(prod.id, 1)}
-                          className="w-7 h-7 rounded-lg bg-[#38523E] hover:bg-[#2C4231] flex items-center justify-center text-white cursor-pointer"
+                          className="w-8 h-8 rounded-lg bg-[#38523E] hover:bg-[#2C4231] flex items-center justify-center text-white cursor-pointer"
                         >
-                          <IconPlus size={13} />
+                          <IconPlus size={14} />
                         </button>
                       </div>
                     </div>
@@ -182,9 +185,9 @@ export default function CustomParcelBuilder() {
 
               {/* Drink flavor & thermal option when drink selected */}
               {hasDrink && (
-                <div className="mt-3 p-3.5 rounded-xl bg-[#F8F5EF] border border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-3 p-3.5 rounded-xl bg-white border border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-semibold text-[#5E564E] mr-1">Rasa:</span>
+                    <span className="text-xs font-semibold text-[#575049] mr-1">Rasa:</span>
                     {DRINK_FLAVORS.map((flavor) => (
                       <button
                         key={flavor}
@@ -207,7 +210,7 @@ export default function CustomParcelBuilder() {
                       className="accent-[#38523E]"
                     />
                     <span className="inline-flex items-center gap-1 font-medium">
-                      <IconSnowflake size={13} className="text-[#38523E]" /> Pouch Termal (+Rp 35rb)
+                      <IconSnowflake size={14} className="text-[#38523E]" /> Pouch Termal (+Rp 35rb)
                     </span>
                   </label>
                 </div>
@@ -230,18 +233,18 @@ export default function CustomParcelBuilder() {
                       className={`text-left p-3 rounded-xl border transition cursor-pointer ${
                         active
                           ? "bg-[#E6EDE4] border-[#38523E]"
-                          : "bg-[#FAF8F4] border-[#E5DEC9] hover:border-[#38523E]/40"
+                          : "bg-white border-[#E5DEC9] hover:border-[#38523E]/40"
                       }`}
                     >
                       <div className="font-semibold text-sm text-[#3A2A20]">{pkg.name}</div>
                       <div className="text-xs font-bold text-[#38523E] mt-0.5">
                         +{formatIDR(pkg.price)}
                       </div>
-                      <div className="text-[11px] text-[#6B645C] mt-1 leading-snug">
+                      <div className="text-xs text-[#575049] mt-1 leading-snug">
                         {pkg.capacity}
                       </div>
                       {warn1L && (
-                        <div className="text-[10px] font-semibold text-[#9A5B13] mt-1">
+                        <div className="text-xs font-semibold text-[#8A500B] mt-1">
                           Botol 1L → Box Large / Rotan
                         </div>
                       )}
@@ -254,25 +257,25 @@ export default function CustomParcelBuilder() {
 
           {/* Right: Crisp Sticky Summary */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="bg-[#F8F5EF] rounded-2xl border border-[#DFD7C8] p-5">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#DFD7C8]">
+            <div className="bg-white rounded-2xl border border-[#DFD7C8] p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E5DEC9]">
                 <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20]">
                   Ringkasan
                 </h3>
                 <span
-                  className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+                  className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full ${
                     hasDrink
-                      ? "bg-[#FDF3E7] text-[#8E5611]"
+                      ? "bg-[#FDF3E7] text-[#8A500B]"
                       : "bg-[#E6F2EA] text-[#225735]"
                   }`}
                 >
-                  {hasDrink ? <IconBolt size={12} /> : <IconTruck size={12} />}
+                  {hasDrink ? <IconBolt size={13} /> : <IconTruck size={13} />}
                   {hasDrink ? "Instan & Same-Day" : "Bisa Ekspedisi"}
                 </span>
               </div>
 
               {totalCount === 0 ? (
-                <p className="text-sm text-[#6B645C] py-6 text-center">
+                <p className="text-sm text-[#575049] py-6 text-center">
                   Pilih produk untuk menghitung total.
                 </p>
               ) : (
@@ -290,12 +293,12 @@ export default function CustomParcelBuilder() {
                       </span>
                     </div>
                   ))}
-                  <div className="flex justify-between text-[#5E564E] pt-2 border-t border-[#E5DEC9]">
+                  <div className="flex justify-between text-[#575049] pt-2 border-t border-[#E5DEC9]">
                     <span>Kemasan {selectedPkg.name}</span>
                     <span>+{formatIDR(selectedPkg.price)}</span>
                   </div>
                   {thermalFee > 0 && (
-                    <div className="flex justify-between text-[#5E564E]">
+                    <div className="flex justify-between text-[#575049]">
                       <span>Pouch Termal + Ice Gel</span>
                       <span>+{formatIDR(thermalFee)}</span>
                     </div>
@@ -306,18 +309,42 @@ export default function CustomParcelBuilder() {
                       {formatIDR(grandTotal)}
                     </span>
                   </div>
+                  {hasDrink && (
+                    <p className="text-xs text-[#575049] pt-1">
+                      Kirim dari {STORE_INFO.origin} • Instan {STORE_INFO.instantHours}, Same-Day{" "}
+                      {STORE_INFO.samedayHours}.
+                    </p>
+                  )}
                 </div>
               )}
 
               <div className="mt-5 space-y-2.5">
-                <button
-                  onClick={handleCopy}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#38523E] hover:bg-[#2C4231] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <IconCopy size={16} /> Salin Ringkasan
-                </button>
-                <div className="flex items-center justify-center gap-4 text-xs text-[#6B645C]">
-                  <span>DM:</span>
+                {totalCount > 0 ? (
+                  <a
+                    href={buildWhatsAppUrl(buildCustomSummary())}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-xl bg-[#255C3B] hover:bg-[#1D4A2F] text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
+                  >
+                    <IconBrandWhatsapp size={18} /> Pesan via WhatsApp
+                  </a>
+                ) : (
+                  <button
+                    onClick={handleCopy}
+                    className="w-full py-3 px-4 rounded-xl bg-[#38523E]/40 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-not-allowed"
+                  >
+                    <IconBrandWhatsapp size={18} /> Pilih Produk Dulu
+                  </button>
+                )}
+
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#575049]">
+                  <button
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1 font-semibold text-[#38523E] hover:underline cursor-pointer"
+                  >
+                    <IconCopy size={14} /> Salin
+                  </button>
+                  <span>•</span>
                   <a
                     href={INSTAGRAM.flourish.url}
                     target="_blank"

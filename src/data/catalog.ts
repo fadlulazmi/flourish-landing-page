@@ -59,6 +59,21 @@ export const INSTAGRAM = {
   },
 };
 
+export const WHATSAPP = {
+  phone: "6285117823836",
+  display: "+62 851-1782-3836",
+};
+
+export const STORE_INFO = {
+  origin: "Parung Panjang, Kab. Bogor 16360",
+  samedayHours: "09.00 – 14.00 WIB",
+  instantHours: "09.00 – 16.00 WIB",
+};
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP.phone}?text=${encodeURIComponent(message)}`;
+}
+
 export function formatIDR(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
