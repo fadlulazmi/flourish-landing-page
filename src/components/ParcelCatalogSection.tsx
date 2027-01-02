@@ -26,7 +26,7 @@ export default function ParcelCatalogSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [selectedParcel, setSelectedParcel] = useState<ParcelVariant | null>(null);
   const [selectedSubIdx, setSelectedSubIdx] = useState<number>(0);
-  const [selectedFlavor, setSelectedFlavor] = useState<DrinkFlavor>("Kopi Susu");
+  const [selectedFlavor, setSelectedFlavor] = useState<DrinkFlavor>("Kopi Susu Aren");
 
   const filtered =
     activeTab === "all"
@@ -36,7 +36,7 @@ export default function ParcelCatalogSection() {
   const openModal = (parcel: ParcelVariant) => {
     setSelectedParcel(parcel);
     setSelectedSubIdx(0);
-    setSelectedFlavor("Kopi Susu");
+    setSelectedFlavor("Kopi Susu Aren");
   };
 
   const activeSub =

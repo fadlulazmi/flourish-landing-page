@@ -26,7 +26,7 @@ export default function CustomParcelBuilder() {
     "drink-500ml": 1,
     "amber-jar": 1,
   });
-  const [drinkFlavor, setDrinkFlavor] = useState<DrinkFlavor>("Kopi Susu");
+  const [drinkFlavor, setDrinkFlavor] = useState<DrinkFlavor>("Kopi Susu Aren");
   const [packagingId, setPackagingId] = useState<string>("box-small");
   const [addThermalPouch, setAddThermalPouch] = useState<boolean>(false);
 

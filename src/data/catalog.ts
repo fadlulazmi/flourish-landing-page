@@ -1,8 +1,12 @@
 export type ParcelCategory = "mix" | "candle";
 
-export type DrinkFlavor = "Kopi Susu" | "Matcha" | "Milktea";
+export type DrinkFlavor = "Kopi Susu Aren" | "Matcha Latte" | "Earl Grey Milktea";
 
-export const DRINK_FLAVORS: DrinkFlavor[] = ["Kopi Susu", "Matcha", "Milktea"];
+export const DRINK_FLAVORS: DrinkFlavor[] = [
+  "Kopi Susu Aren",
+  "Matcha Latte",
+  "Earl Grey Milktea",
+];
 
 export interface ParcelSubOption {
   label: string;
@@ -330,7 +334,7 @@ export const SINGLE_PRODUCTS: SingleProduct[] = [
     name: "Minuman Matchya 1 Liter",
     brand: "Matchya",
     category: "drink",
-    size: "Kopi Susu / Matcha / Milktea",
+    size: "Matcha Latte / Earl Grey Milktea / Kopi Susu Aren",
     price: 80000,
   },
   {
@@ -338,7 +342,7 @@ export const SINGLE_PRODUCTS: SingleProduct[] = [
     name: "Minuman Matchya 500 ml",
     brand: "Matchya",
     category: "drink",
-    size: "Kopi Susu / Matcha / Milktea",
+    size: "Matcha Latte / Earl Grey Milktea / Kopi Susu Aren",
     price: 50000,
   },
   {
@@ -407,7 +411,7 @@ export const SHIPPING_CARDS = [
     title: "Paket Minuman Segar",
     badge: "Khusus Instan & Same-Day",
     image: "/parcel/minuman-ekspedisi-thermal-estetik.jpg",
-    desc: "Kopi Susu, Matcha, dan Milktea dikirim dingin siap minum dengan segel rapat. Tersedia add-on Pouch Termal Kanvas + Ice Gel (+Rp 35rb).",
+    desc: "Matcha Latte, Earl Grey Milktea, dan Kopi Susu Aren dikirim dingin siap minum dengan segel rapat. Tersedia add-on Pouch Termal Kanvas + Ice Gel (+Rp 35rb).",
   },
   {
     title: "Paket Khusus Lilin",
@@ -417,60 +421,31 @@ export const SHIPPING_CARDS = [
   },
 ];
 
-export interface MatchyaMenuItem {
+export interface MatchyaFlavorItem {
   name: string;
   category: "Matcha" | "Milktea" | "Coffee";
-  price: number;
-  favorite?: boolean;
+  tastingNote: string;
   image: string;
 }
 
-export const MATCHYA_MENU: MatchyaMenuItem[] = [
+export const MATCHYA_FLAVORS: MatchyaFlavorItem[] = [
   {
     name: "Matcha Latte",
     category: "Matcha",
-    price: 15000,
-    favorite: true,
-    image: "/matchya/matcha-latte.jpg",
+    tastingNote: "Earthy matcha lembut berpadu susu creamy dengan rasa seimbang.",
+    image: "/matchya/botol-matcha-latte.jpg",
   },
   {
-    name: "Earl Grey Matcha",
-    category: "Matcha",
-    price: 17000,
-    image: "/matchya/earl-grey-matcha.jpg",
-  },
-  {
-    name: "Earl Grey Coldbrew Milktea",
+    name: "Earl Grey Milktea",
     category: "Milktea",
-    price: 15000,
-    favorite: true,
-    image: "/matchya/earl-grey-coldbrew-milktea.jpg",
-  },
-  {
-    name: "Kopi-Earlgrey Coldbrew",
-    category: "Coffee",
-    price: 17000,
-    image: "/matchya/kopi-earlgrey-coldbrew.jpg",
+    tastingNote: "Seduhan coldbrew teh Earl Grey bergamot harum yang lembut dan creamy.",
+    image: "/matchya/botol-earlgrey-milktea.jpg",
   },
   {
     name: "Kopi Susu Aren",
     category: "Coffee",
-    price: 16000,
-    favorite: true,
-    image: "/matchya/kopi-susu-aren.jpg",
-  },
-  {
-    name: "Kopi Seger Jeruk",
-    category: "Coffee",
-    price: 13000,
-    favorite: true,
-    image: "/matchya/kopi-seger-jeruk.jpg",
-  },
-  {
-    name: "Mont Blanc",
-    category: "Coffee",
-    price: 17000,
-    image: "/matchya/mont-blanc.jpg",
+    tastingNote: "Kopi bold berpadu manis karamel gula aren asli yang hangat.",
+    image: "/matchya/botol-kopi-susu-aren.jpg",
   },
 ];
 

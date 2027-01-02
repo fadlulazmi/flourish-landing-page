@@ -18,9 +18,8 @@ import {
   INSTAGRAM,
   SHIPPING_CARDS,
   SIGNATURE_COLLECTIONS,
-  MATCHYA_MENU,
+  MATCHYA_FLAVORS,
   FRAGRANCE_NOTES,
-  formatIDR,
 } from "@/data/catalog";
 
 const NAV_LINKS = [
@@ -28,7 +27,7 @@ const NAV_LINKS = [
   { label: "Custom", href: "#custom-parcel" },
   { label: "Pengiriman", href: "#pengiriman" },
   { label: "Koleksi", href: "#collection" },
-  { label: "Menu Matchya", href: "#matchya-menu" },
+  { label: "Varian Matchya", href: "#matchya-menu" },
   { label: "Care", href: "#specifications" },
 ];
 
@@ -155,8 +154,8 @@ export default function Home() {
             </h1>
 
             <p className="text-base text-[#595149] leading-relaxed max-w-lg">
-              Perpaduan <em>soy wax scented candle</em> dan minuman segar Kopi Susu, Matcha, serta
-              Milktea. Mulai <strong>Rp 65.000</strong>.
+              Perpaduan <em>soy wax scented candle</em> dan minuman segar Matcha Latte, Earl Grey
+              Milktea, serta Kopi Susu Aren. Mulai <strong>Rp 65.000</strong>.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -296,75 +295,59 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MENU MINUMAN MATCHYA */}
+      {/* VARIAN RASA MINUMAN MATCHYA (BOTOL 1L, TANPA HARGA) */}
       <section id="matchya-menu" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-white border-t border-[#E6DFD3]">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#6E8A6E]">
               Matchya • {INSTAGRAM.matchya.handle}
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3A2A20] mt-1 mb-2">
-              Menu Minuman Matchya
+              Varian Rasa Minuman Matchya
             </h2>
             <p className="text-sm text-[#5E564E]">
-              <em>Find your perfect match in our brew</em> — racikan segar harian dari Matchya.
+              <em>Find your perfect match in our brew</em> — pilihan rasa segar botol 500 ml &amp; 1
+              Liter untuk Instan &amp; Same-Day.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {MATCHYA_MENU.map((drink) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {MATCHYA_FLAVORS.map((drink) => (
               <article
                 key={drink.name}
                 className="group bg-[#FAF8F4] rounded-2xl border border-[#E5DEC9] overflow-hidden hover:shadow-md transition flex flex-col"
               >
-                <div className="relative aspect-square bg-[#E6EDE4] overflow-hidden">
+                <div className="aspect-[3/4] bg-[#F5F0E6] overflow-hidden">
                   <img
                     src={drink.image}
-                    alt={drink.name}
+                    alt={`${drink.name} Botol 1 Liter Matchya`}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  {drink.favorite && (
-                    <span className="absolute top-3 left-3 bg-white/92 backdrop-blur-xs text-[#38523E] text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-xs">
-                      Favorit
-                    </span>
-                  )}
                 </div>
-                <div className="p-4 flex-1 flex flex-col">
+                <div className="p-5 flex-1 flex flex-col">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6E8A6E]">
-                    {drink.category}
+                    {drink.category} • Botol 1 L / 500 ml
                   </span>
-                  <h3 className="font-editorial text-lg font-semibold text-[#3A2A20] leading-snug mt-0.5">
+                  <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20] leading-snug mt-1">
                     {drink.name}
                   </h3>
-                  <div className="mt-auto pt-2 text-sm font-bold text-[#38523E]">
-                    {formatIDR(drink.price)}
-                  </div>
+                  <p className="text-xs text-[#5E564E] leading-relaxed mt-2">
+                    {drink.tastingNote}
+                  </p>
                 </div>
               </article>
             ))}
+          </div>
 
-            {/* Symmetrical 8th Brand Card */}
-            <div className="bg-[#38523E] text-[#F8F5EF] rounded-2xl p-5 flex flex-col justify-between">
-              <div className="space-y-2">
-                <p className="text-[11px] font-semibold tracking-widest uppercase text-[#C7D8C3]">
-                  {INSTAGRAM.matchya.handle}
-                </p>
-                <h3 className="font-editorial text-2xl font-semibold leading-snug text-white">
-                  Pesan Cup atau Botol Parcel
-                </h3>
-                <p className="text-xs text-[#DCE5D9] leading-relaxed">
-                  Tersedia cup harian serta botol 500 ml &amp; 1 Liter khusus Instan &amp; Same-Day.
-                </p>
-              </div>
-              <a
-                href={INSTAGRAM.matchya.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-[#2C3F30] text-xs font-bold hover:bg-[#E6EDE4] transition"
-              >
-                <IconBrandInstagram size={15} /> DM {INSTAGRAM.matchya.handle}
-              </a>
-            </div>
+          <div className="text-center mt-8">
+            <a
+              href={INSTAGRAM.matchya.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#38523E] text-[#38523E] hover:bg-[#38523E] hover:text-white text-xs font-semibold transition"
+            >
+              <IconBrandInstagram size={15} /> Lihat Matchya di {INSTAGRAM.matchya.handle}
+            </a>
           </div>
         </div>
       </section>
