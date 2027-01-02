@@ -202,7 +202,7 @@ export const PARCEL_VARIANTS: ParcelVariant[] = [
   {
     id: "cahaya-duo",
     name: "Cahaya Duo",
-    shortDesc: "2 Scented Candle • 100% Anti-Basi",
+    shortDesc: "2 Scented Candle • Siap Ekspedisi",
     category: "candle",
     tag: "Ekspedisi",
     price: 65000,
@@ -412,8 +412,8 @@ export const SHIPPING_CARDS = [
   {
     title: "Paket Khusus Lilin",
     badge: "Ekspedisi Seluruh Indonesia",
-    image: "/parcel/panduan-kemasan-aman-ekspedisi.jpg",
-    desc: "100% anti-basi. Dilapisi shrink wrap, inner box, honeycomb wrap, sekat kardus, dan outer box double-wall.",
+    image: "/parcel/panduan-kemasan-lilin-ekspedisi.jpg",
+    desc: "Aman kirim jarak jauh. Dilapisi shrink wrap, inner box, honeycomb wrap, sekat kardus presisi, dan outer box double-wall.",
   },
 ];
 

@@ -238,17 +238,17 @@ export default function Home() {
                 key={card.title}
                 className="bg-[#FAF8F4] text-[#2D2926] rounded-2xl overflow-hidden shadow-md flex flex-col"
               >
-                <div className="relative aspect-[16/10] bg-white overflow-hidden">
+                <div className="aspect-[4/3] bg-white overflow-hidden">
                   <img
                     src={card.image}
                     alt={card.title}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3 left-3 bg-[#38523E] text-white text-[11px] font-semibold px-3 py-1 rounded-full">
-                    {card.badge}
-                  </span>
                 </div>
                 <div className="p-5">
+                  <span className="inline-block bg-[#E6EDE4] text-[#38523E] text-[11px] font-semibold px-3 py-1 rounded-full mb-2.5">
+                    {card.badge}
+                  </span>
                   <h3 className="font-editorial text-2xl font-semibold text-[#3A2A20] mb-1.5">
                     {card.title}
                   </h3>
